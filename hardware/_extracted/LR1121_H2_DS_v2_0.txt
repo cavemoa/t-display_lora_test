@@ -1,0 +1,2239 @@
+
+
+--- PAGE 1 ---
+1 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+LR1121
+LR1121 Datasheet
+Long Range, Low Power, Multi-band LoRa® Transceiver
+www.semtech.com
+The LR1121 is an ultra-low power, long range LoRa® transceiver
+that provides support for terrestrial ISM band communications in
+the sub-GHz and global 2.4GHz spectrum, as well as S-Band support
+for satellite connectivity. 
+For LPWAN use cases, the LR1121 supports LoRa and (G)FSK
+modulation on both sub-GHz and 2.4GHz bands, as well as Sigfox®
+modulation on sub-GHz bands, and Long Range Frequency Hopping
+Spread Spectrum (LR-FHSS) on sub-GHz, 1.9-2.1GHz Satellite, and
+2.4GHz ISM bands.
+The LR1121 complies with the physical layer requirements of the
+LoRaWAN® specification released by LoRa Alliance®, while
+remaining highly configurable to meet different application
+requirements and proprietary protocols.
+The transceiver is suitable for systems targeting compliance with
+radio standards including but not limited to ETSI EN 300 220, FCC
+CFR 47 Part 15, ARIB, and Chinese regulatory requirements.
+LNA
+LF0
+PA 
+HP LF
+PA 
+LP LF
+PA 
+HF
+LNA
+HF
+Balun 
+& 
+Match
+ADCADC
+PLL
+DC-DC
+LDO
+BG/IREF
+POR/
+BRN
+PDS
+REGsREGs HFXOSC 
+32MHz
+CKS
+LFXOSC 
+32kHz
+HFRC 
+32MHz
+LFRC 
+32kHz
+REG_PA
+Digital Baseband
++ DSP
+CPU
+RAMROM
+NVM
+IO Control
+Digital Front-End
+LoRa 
+modem
+(G)FSK 
+modem
+LoRa 
+modem
+(G)FSK 
+modem
+
+
+
+--- PAGE 2 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+2 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+Disclaimer
+Ordering Information
+QFN32 Package, Pb-free, Halogen free, RoHS/WEEE compliant product.
+Revision History 
+Part Number Delivery Minimum Order Quantity
+LR1121IMLTRT Tape & Reel 3000 pieces
+Version ECO Date Applicable to1
+1. Use Case and Version concepts are defined in the LR1121 User Manual, see the GetVersion command.
+Changes
+1.0 062817 Jul 2022 Use Case: 03
+FW version: 01.00 or later First Release
+1.1 065940 Mar 2023 Use Case: 03
+FW version: 01.00 or later
+Include S-Band information
+Modified BRLORA RFIO_HF 2.4GHz typical value
+Section 1.2.4 rewritten
+Add reference to AN1200.74 in section 4.5
+Modified section 1.2.1: air interface
+Modified Pinout pin 26 description
+Modified first 3 bullets of section 3.4
+Added IDDTXHF3
+ & 
+IDDTXHF4, & RXSLHF7 & 
+RXSLHF10 parameters
+Modified section 4.1
+Added section 5.6 Tape and Reel Information
+1.2 067385 June 2023 Use Case: 03
+FW version: 01.02 or later
+Added support of Sigfox modulation
+Table 3-7 Removed FDAFSK condition
+2.0 Dec 2023
+Use Case: 03
+FW version: 01.03 or 
+later
+Added 4.3 Chip Wakeup Sequence
+Modified Figure 4-1 pins 7,8,10,11
+Added RxBoosted = 1 to RXSLHF1-6 in Table 3-9
+Long Range-Frequency Hopping Spread Spectrum (LR-FHSS) is a high link-budget, high-performance technology combining the
+benefits of a modulation employing low energy per bit and advanced frequency hopping schemes to achieve improved coexistence,
+spectral efficiency and sensitivity. Semtech Corp. holds patents directed to aspects of the LR-FHSS technology.
+Your use of LR-FHSS software made available by Semtech Corp. or its affiliates does not grant any rights to their patents for LR-FHSS
+technology. Rights under Semtech patents may be available via various mechanisms, including by purchasing Semtech SX1261,
+SX1262, SX1268, LR1110, LR1120, or LR1121 semiconductor devices, or their authorized counterparts from Semtech, or its affiliates,
+or their respective licensees.
+069610
+
+
+--- PAGE 3 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+3 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+Table of Contents
+1. System Description................................................................................................................. 7
+1.1 Simplified Block Diagram ............................................................................................. 7
+1.2 Overview ...................................................................................................................... 8
+1.2.1 Low-Power High-Sensitivity LoRa®/(G)FSK Half-Duplex RF Transceiver............ 8
+1.2.2 Multi-Purpose Radio Front-End......................................................................... 8
+1.2.3 Power Management.......................................................................................... 8
+1.2.4 Clock Sources..................................................................................................... 8
+1.2.5 Digital Subsystem .............................................................................................. 9
+1.2.6 Cryptographic Engine ........................................................................................ 9
+2. Pin Connection ..................................................................................................................... 10
+3. Specifications........................................................................................................................ 12
+3.1 Absolute Maximum Ratings ....................................................................................... 12
+3.2 Operating Range ........................................................................................................ 12
+3.3 ESD and Latch-up ....................................................................................................... 13
+3.4 Electrical Specifications ............................................................................................. 13
+3.4.1 Power Consumption ........................................................................................ 14
+3.4.2 General Specifications .................................................................................... 16
+3.4.3 Receiver .......................................................................................................... 17
+3.4.4 Transmitter...................................................................................................... 21
+3.5 Reference Oscillator .................................................................................................. 22
+3.6 Digital I/O, Flash Memory, & Interface Specifications ............................................... 23
+3.6.1 Digital I/O Specifications ................................................................................. 23
+3.6.2 Flash Memory Specifications........................................................................... 23
+3.6.3 SPI Interface..................................................................................................... 23
+4. Application Information ....................................................................................................... 24
+4.1 Sigfox Transceiver ...................................................................................................... 24
+4.2 LR-FHSS Modulation .................................................................................................. 24
+4.3 Chip Wakeup Sequence ............................................................................................. 24
+4.4 Exiting Sleep Mode .................................................................................................... 24
+4.5 Digital Inputs/Outputs ............................................................................................... 25
+4.5.1 DIO Configuration............................................................................................ 25
+4.5.2 RF Switch Control ............................................................................................ 25
+4.5.3 Reset................................................................................................................ 25
+4.5.4 Host Interrupts ................................................................................................ 26
+4.6 Firmware Upgrade/ Update ...................................................................................... 26
+4.7 Simplified Reference Schematic ................................................................................ 27
+4.8 Example Reference Layout ........................................................................................ 28
+5. Package Information ............................................................................................................ 29
+5.1 Package Outline Drawing ........................................................................................... 29
+5.2 Package Marking ....................................................................................................... 30
+
+
+--- PAGE 4 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+4 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+5.3 Land Pattern .............................................................................................................. 31
+5.4 Reflow Profiles ........................................................................................................... 31
+5.5 Thermal Information ................................................................................................. 32
+5.6 Tape & Reel Information ........................................................................................... 32
+
+
+--- PAGE 5 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+5 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+List of Figures
+Figure 1-1: LR1121 Simplified Block Diagram   .........................................................................  7
+Figure 2-1: LR1121 Pinout .......................................................................................................  11
+Figure 4-1: Multi-band EU/US LoRaWAN Using Sub-GHz PAs  ...............................................  27
+Figure 4-2: Reference Design Layout ......................................................................................  28
+Figure 5-1: Package Outline Drawing ......................................................................................  29
+Figure 5-2: Package Marking ..................................................................................................  30
+Figure 5-3: Land Pattern..........................................................................................................  31
+Figure 5-4: Tape & Reel Information.......................................................................................  32
+
+
+--- PAGE 6 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+6 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+List of Tables
+Table 2-1: LR1121 Pinout ........................................................................................................  10
+Table 3-1: Absolute Maximum Ratings ...................................................................................  12
+Table 3-2: Operating Range.....................................................................................................  12
+Table 3-3: ESD and Latch-up....................................................................................................  13
+Table 3-4: Basic Modes Power Consumption..........................................................................  14
+Table 3-5: Receive Mode Power Consumption, DC-DC Mode Used .......................................  14
+Table 3-6: Transmit Mode Power Consumption .....................................................................  15
+Table 3-7: General Specifications............................................................................................  16
+Table 3-8: Receiver Specifications, Sub-GHz Bands.................................................................  17
+Table 3-9: Receiver Specifications, S-Band and 2.4GHz ISM Band ..........................................  19
+Table 3-10: Transmitter Specifications, Sub-GHz Path............................................................  21
+Table 3-11: Transmitter Specifications, S-band and 2.4GHz ISM Band...................................  21
+Table 3-12: 32MHz Crystal Specifications ...............................................................................  22
+Table 3-13: 32MHz TCXO Regulator Specifications.................................................................  22
+Table 3-14: 32kHz Crystal Specifications.................................................................................  22
+Table 3-15: Digital I/O and NRESET Specifications ..................................................................  23
+Table 3-16: Flash Memory Specifications................................................................................  23
+Table 3-17: SPI Timing Requirements......................................................................................  23
+Table 4-1: LR1121 DIO Mapping..............................................................................................  25
+Table 5-1: Package Thermal Information ................................................................................  32
+
+
+--- PAGE 7 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+7 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+1. System Description
+1.1 Simplified Block Diagram 
+Figure 1-1: LR1121 Simplified Block Diagram   
+LNA
+LF0
+PA 
+HP LF
+PA 
+LP LF
+RFO_HP_LF
+RFO_LP_LF
+RFI_P_LF0
+RFI_N_LF0
+PA 
+HF
+LNA
+HF
+Balun 
+& 
+Match
+RFIO_HF
+ADCADC
+PLL
+VBAT_RF
+VR_PA
+VREG
+DCC_SW
+VBAT_DCC
+VBAT_RF
+DC-DC 
+LDO
+BG/IREF
+POR/
+BRN
+PDS
+REGsREGs HFXOSC 
+32MHz
+CKS
+LFXOSC 
+32kHz
+HFRC 
+32MHz
+LFRC 
+32kHz
+XTA
+XTB
+DIO11/ 32k_P
+DIO10/32k_N
+VTCXO
+DIO0/ BUSY
+DIO1
+DIO2
+DIO3
+DIO4
+DIO9
+DIO8
+DIO7
+DIO6
+DIO5
+150 - 960MHz, RX/TX 1.9 - 2.6GHz, RX/TX
+REG_PA
+Digital Baseband
++ DSP
+CPU
+RAMROM
+NVM
+IO Control
+Digital Front-End
+LoRa 
+modem
+(G)FSK 
+modem
+LoRa 
+modem
+(G)FSK 
+modem
+nRESET
+
+
+--- PAGE 8 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+8 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+1.2 Overview
+1.2.1 Low-Power High-Sensitivity LoRa®/(G)FSK Half-Duplex RF Transceiver
+• Worldwide frequency bands support in the range 150 - 960MHz (sub-GHz),1.9-2.1GHz S-band and 2.4GHz ISM band.
+• Low Noise Figure modes for enhanced LoRa/ (G) FSK sensitivity (differential input pins RFI_P/N_LF0)
+• High power PA path +22dBm (pin RFO_HP_LF) and High efficiency PA path +15dBm (pin RFO_LP_LF) for sub-GHz
+• High frequency PA path +13dBm (pin RFIO_HF) for 2.4GHz ISM band and S-band, matched to 50Ohm impedance, reducing the overall 
+Bill Of Materials cost
+• Integrated PA regulator supply selector to simplify dual power +15/+22dBm with a single board implementation
+• Able to support world-wide multi-region BOM, the circuit adapts to satisfy regulatory limits
+• Air interface fully compatible with the SX1261/2/8 family and the LoRaWAN standard, defined by the LoRa Alliance
+• LR-FHSS transmitter, with intra-packet hopping capability
+• Sigfox transceiver, all Sigfox Radio Configurations (RC1 to RC7) supported. Downlink capability
+1.2.2 Multi-Purpose Radio Front-End
+• Continuous frequency synthesizer range from 150MHz - 2.5GHz 
+ 1.9 to 2.5GHz handled by the RFIO_HF RF port, already matched to 50 Ohms
+ All sub-GHz support handled by the other RF ports
+• Digital baseband
+1.2.3 Power Management
+• Two forms of voltage regulation (DC-DC or linear regulator, LDO) are available depending upon the design priorities of the application.
+DC-DC usage is recommended for power efficient operation at the cost of an extra inductor .
+• Power On Reset (POR), Brown-out detection and Low Battery indication are supported
+• Battery voltage measurement
+1.2.4 Clock Sources
+• 32.768kHz Low Frequency (LF) internal RC oscillator, optionally used by the circuit Real Time Clock (RTC)
+• 32.768kHz LF crystal oscillator (XOSC), used for the RTC. An external 32.768kHz reference from a host, applied to pin DIO11, is also 
+possible.
+• 32MHz HF RC (HFRC) oscillator allows configuration of the device without the need to start the main crystal oscillator
+• 32MHz HF crystal oscillator (HFXOSC) for radio operations and to calibrate frequency error of internal RC oscillators
+• 32MHz TCXO can be used to supply the main clock to the circuit, its power supply being integrated on-chip by REG_TCXO, on pin
+VTCXO. The circuit is able to boot when a TCXO is connected instead of a 32MHz crystal, however all start-up (POR) calibrations are
+skipped. The host processor should program the TCXO configuration and re-launch the calibrations before further usage of the chip.
+• For additional guidance on external clock sources (crystal and TCXO), refer to Section 4.7.
+
+
+--- PAGE 9 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+9 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+1.2.5 Digital Subsystem
+The circuit on-boards power-efficient functionalities, with sufficient hardware resources to implement a wide range of applications:
+• Logic to control chip modes, radio front-end, power management and digital interfaces
+• RAM partially retained during sleep mode
+• Non-volatile memory (NVM)
+• Slave serial peripheral interface (SPI)
+• DIO0 used as “BUSY” indicator, indicating that the internal MCU cannot receive any commands from the host controller
+• Hardware de-bounce and event detection (IOCD)
+• Low-power real-time counter (RTC) and watch-dog timer (WDG)
+• LoRa, (G)FSK, modems compatible with the SX126x and SX127x product families in sub-GHz bands 
+• LoRa, (G)FSK, modems compatible with the SX128x product families in the 2.4GHz ISM band
+• Long Range FHSS in transmit mode, with intra-packet hopping capability
+1.2.6 Cryptographic Engine
+• Hardware support for AES-128 encryption/decryption based algorithms
+• Handling device parameters such as DevEUI and JoinEUI, as defined by the LoRa Alliance
+• Protects confidential information such as encryption keys against unauthorized access 
+• Stores NwkKey, AppKey, as defined in the LoRaWAN standard
+
+
+--- PAGE 10 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+10 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+2. Pin Connection
+Table 2-1: LR1121 Pinout
+Pin Name Type Description
+0 GND - Exposed Ground pad
+1 VR_PA O Regulated power amplifier supply, for all power amplifiers
+2 VBAT_RF I Battery supply
+3 VTCXO O Internally generated supply for external TCXO frequency reference
+4 XTA - 32MHz crystal connection, or external TCXO frequency reference input
+5 XTB - 32MHz crystal connection, or NC in case of external TCXO usage
+6 NRESET I Reset signal, active low
+7  32k_P/ DIO11 I/O 32.768kHz crystal connection, or input for 32.768kHz reference clock/ Multi-purpose digital I/O
+8 32k_N/ DIO10 I/O 32.768kHz crystal oscillator connection/ Multi-purpose digital I/O
+9 DIO9 I/O Multi-purpose digital I/O
+10 DIO8 I/O Multi-purpose digital I/O
+11 DIO7 I/O Multi-purpose digital I/O
+12 VREG O Regulated output voltage from the internal regulator LDO/ DC-DC
+13 GND - Ground 
+14 DCC_SW - DC-DC Switcher Output
+15 VBAT I Battery supply
+16 DNC - Do not connect
+17 DNC - Do not connect
+18 DNC - Do not connect
+19 DIO6 I/O Multi-purpose digital I/O
+20 DIO5 I/O Multi-purpose digital I/O 
+21 DIO4 I/O Multi-purpose digital I/O 
+22 DIO3 I/O Multi-purpose digital I/O 
+23 DIO2 I/O Multi-purpose digital I/O
+24 DIO1 I/O Multi-purpose digital I/O 
+25 DIO0/BUSY I/O Multi-purpose digital I/O
+26 RFIO_HF I/O RF input/output for any frequency over 1.9GHz
+27 DNC - Do not connect
+28 DNC - Do not connect
+29 RFI_N_LF0 I RF LF receiver input, sub-GHz operation
+30 RFI_P_LF0 I RF LF receiver input, sub-GHz operation
+31 RFO_LP_LF O RF transmitter output for the low power PA, sub-GHz operation
+32 RFO_HP_LF O RF transmitter output for the high power PA, sub-GHz operation
+
+
+--- PAGE 11 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+11 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+Figure 2-1: LR1121 Pinout
+1
+2
+3
+4
+5
+6
+7
+9 10 11 12 13 14 15
+24
+23
+22
+21
+20
+19
+18
+32 31 30 29 28 27 26
+VR_PA
+VBAT_RF
+VTCXO
+XTA
+XTB
+NRESET
+32k_P/ 
+DIO11
+RFO_HP_LF
+RFO_LP_LF
+RFI_P_LF0
+RFI_N_LF0
+DNC
+DNC
+RFIO_HF
+0
+DIO1
+DIO2
+DIO3
+DIO4
+DIO5
+DIO6
+DNC
+DIO9
+DIO8
+DIO7
+VREG
+GND
+DCC_SW
+VBAT
+832k_N/ 
+DIO10
+16
+DNC
+25
+17 DNC
+DIO0/BUSY
+
+
+--- PAGE 12 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+12 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3. Specifications
+3.1 Absolute Maximum Ratings 
+Stresses above the values listed below may cause permanent device failure. Exposure to absolute maximum ratings for extended periods
+may affect device reliability, reducing product life time.
+3.2 Operating Range
+Operating ranges define the limits for functional operation and parametric characteristics of the device as described in this section.
+Functionality outside these limits is not guaranteed.
+Table 3-1: Absolute Maximum Ratings
+Symbol Description Min Typ Max Unit
+VDDmr Supply voltage -0.5 - 3.9 V
+Tmr Temperature -55 - 125 °C
+Pmr RF Input level - - 10 dBm
+Table 3-2: Operating Range
+Symbol Description Conditions Min Typ Max Unit
+VDDop Supply voltage 1.8 - 3.7 V
+Top Temperature under bias (ambient) -40 - 85 °C
+Clop Load capacitance on digital ports - - 20 pF
+ML Maximum Input power Sub-GHz path - - 0 dBm
+VSWR Voltage Standing Wave Ratio Sub-GHz and RFIO_HF path - - 10:1 -
+
+
+--- PAGE 13 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+13 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.3 ESD and Latch-up
+The LR1121 is a high performance radio frequency device presenting high ESD and latch-up robustness on all pins. The chip should be
+handled with all the necessary ESD precautions to avoid any permanent damage.
+3.4 Electrical Specifications
+The following tables give the electrical specifications of the LR1121 transceiver under the following conditions, unless otherwise specified:
+• VBAT_RF = VBAT = 3.3V, Temperature = 25°C, FXOSC = 32MHz, crystal oscillator
+• FRF = 915/869MHz on sub-GHz path RFI_N/P_LF0 and RFO_HP/LP_LF for FSK and LoRa
+• Satellite band (S-band) in these tables describes specifications between 1.9 and 2.2GHz
+• FRF = S-band and 2.45GHz for the RFIO_HF path, same BOM used for all S-band and 2.45GHz specifications
+• All RF impedances on the sub-GHz and RFIO_HF path are matched using multi-band reference design, transmit mode output power
+defined in 50load, RxBoosted = 1 for LoRa and FSK, differential use of the LNAs (receiver gain levels are referenced in the device’s
+User Manual)
+• FSK Bit Error Rate (BER) = 0.1%, 2-level FSK modulation without pre-filtering, BR = 4.8kb/s, FDA = 5kHz, BWF = 20kHz
+• LoRa Packet Error Rate (PER) = 1%, BWL= 125kHz, packet of 64 bytes, preamble of 8 symbols, error correction code CR=4/5, CRC on
+payload enabled, explicit header, sub-GHz frequency range
+• Blocking Immunity, ACR, and co-channel rejection are given for a single tone interferer and referenced to sensitivity +3dB, blocking
+tests are performed with unmodulated interferer
+• All power consumption numbers are given with XTAL mode used, the consumption of the TCXO has to be added
+• All receiver bandwidths (BW) are expressed as Double SideBand (DSB) throughout this document
+Table 3-3: ESD and Latch-up
+Symbol Description Min Typ Max Unit
+ESD_HBM Human Body Model, JEDEC standard JESD22-A114, class II - - 2.0 kV
+ESD_CDM ESD Charged Device Model, JEDEC standard JESD22-C101, class II - - 500 V
+LU Latch-up, JEDEC standard JESD78, class II level A - - 100 mA
+
+
+--- PAGE 14 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+14 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.4.1 Power Consumption
+The tables below give the total consumptions of all blocks in the specified modes of the circuit. 
+Table 3-4: Basic Modes Power Consumption
+Symbol Description Conditions Min Typ Max Unit
+IDDPDN Supply current in power down mode - 0.8 - A
+IDDSL3 Supply current in SLEEP mode, no RTC 8kB RAM retained - 1.6 - A
+IDDSL1
+IDDSL3A
+Supply current in SLEEP mode
+LFRC (32kHz) based RTC
+No RAM retained
+8kB RAM retained
+-
+-
+1.6
+1.85
+-
+-
+A
+A
+IDDSL2
+IDDSL4A
+Supply current in SLEEP mode
+LFXOSC (32kHz) based RTC
+No RAM retained
+8kB RAM retained
+-
+-
+1.5
+1.75
+-
+-
+A
+A
+IDDSBRLD Supply current in STBY_RC HFRC (32MHz) ON, LDO, 
+System clock 16MHz - 1.25 - mA
+IDDSBXLD
+IDDSBXDC Supply current in STBY_XOSC HFXOSC ON, LDO
+HFXOSC ON, DC-DC
+-
+-
+1.3
+1.1
+-
+-
+mA
+mA
+IDDFSDC Supply current in Synthesizer mode DC-DC, system clock 32MHz - 2.85 - mA
+Table 3-5: Receive Mode Power Consumption, DC-DC Mode Used
+Symbol Description Conditions Min Typ Max Unit
+IDDRXF1
+Supply current in Receive mode
+FSK 4.8kb/s sub-GHz
+with RxBoosted = 1
+-
+-
+5.4
+7.5
+-
+-
+mA
+mA
+IDDRXF2 FSK 4.8kb/s 2.4GHz/S-band
+with RxBoosted = 1
+-
+-
+5.9
+6.6
+-
+-
+mA
+mA
+IDDRXL1 LoRa® SF12 125kHz sub-GHz
+with RxBoosted = 1
+-
+-
+5.7
+7.8
+-
+-
+mA
+mA
+IDDRXL2
+LoRa® SF12 125kHz 2.4GHz/S-band
+with RxBoosted = 1
+LoRa® SF12 406kHz 2.4GHz/S-band
+with RxBoosted = 1
+LoRa® SF12 812kHz 2.4GHz/S-band
+with RxBoosted = 1
+-
+-
+-
+-
+-
+-
+6
+6.7
+7.6
+8.3
+6.8
+7.5
+-
+-
+-
+-
+-
+-
+mA
+mA
+mA
+mA
+mA
+mA
+
+
+--- PAGE 15 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+15 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+  
+Table 3-6: Transmit Mode Power Consumption1
+1. Using optimized settings described in the LR1121 User Manual.
+Symbol Frequency Band PA Match Output Power Min Typ Max Unit
+IDDTXLP1
+IDDTXLP2
+IDDTXLP3
+IDDTXLP4
+IDDTXLP5
+IDDTXLP6
+868/915MHz 
++14dBm, LP PA2
+2. DC-DC mode of the LDO/DC-DC combo is used to supply the entire circuit.
++15dBm
++14dBm
++10dBm
+-
+-
+-
+36
+28
+18.5
+-
+-
+-
+mA
+mA
+mA
+434/490MHz
++15dBm
++14dBm
++10dBm
+-
+-
+-
+35
+28
+19
+-
+-
+-
+mA
+mA
+mA
+IDDTXHP1
+IDDTXHP2
+IDDTXHP3
+IDDTXHP4
+IDDTXHP5
+IDDTXHP6
+IDDTXHP7
+IDDTXHP8
+868/915MHz
++22dBm, HP PA3
+3. Battery used to supply the PA, and DC-DC used to supply the rest of the circuit.
++22dBm
++20dBm
++17dBm
++14dBm
+-
+-
+-
+-
+118
+96
+73
+50
+-
+-
+-
+-
+mA
+mA
+mA
+mA
+434/490MHz
++22dBm
++20dBm
++17dBm
++14dBm
+-
+-
+-
+-
+100
+86
+70
+45
+-
+-
+-
+-
+mA
+mA
+mA
+mA
+IDDTXHF1
+IDDTXHF2 2.4GHz +13dBm, HF PA +13dBm
++10dBm
+-
+-
+26
+23
+-
+-
+mA
+mA
+IDDTXHF3
+IDDTXHF4 S-band +13dBm, HF PA +13dBm
++10dBm
+-
+-
+28
+24
+-
+-
+mA
+mA
+
+
+--- PAGE 16 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+16 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.4.2 General Specifications  
+Table 3-7: General Specifications
+Symbol Description Conditions Min Typ Max Unit
+FRSYNTH Synthesizer frequency range 150 - 2500 MHz 
+FSTEP Synthesizer frequency step FXOSC/ 2 - 0.9536 - Hz
+HFOSCCP 32MHz Crystal oscillator supported 
+off-chip capacitance Single ended on XTA and XTB 0.2 1 3 pF
+OSCTRM1 HF Crystal oscillator trimming step - 1 - ppm
+LFCLKFR Frequency of external LF clock applied 
+on pin DIO11 - 32.768 - kHz
+LFCLKRF Rise/fall time for external LF clock 
+applied on pin DIO11 - - 5 ns
+BRFSK Bit rate, FSK
+Minimum modulation index is 0.5
+Programmable, lowest setting
+Programmable, highest setting
+-
+-
+0.6
+3001
+1. Maximum bit rate is assumed to scale with the RF frequency; example 300kb/s in the 869/915MHz frequency bands and only 50kb/s @150MHz.
+-
+-
+kb/s
+kb/s
+FDAFSK Frequency deviation, FSK Programmable 0.6 - 200 kHz
+BRLORA
+Raw data rate, LoRa, sub-GHz
+Raw data rate, LoRa, RFIO_HF S-band
+Raw data rate, LoRa, RFIO_HF 2.4GHz
+SF12, BWL = 62.5kHz, CR = 1/2
+SF5, BWL = 500kHz, CR = 4/5
+SF12, BWL=125kHz, CR=4/5
+SF5, BWL=500kHz, CR=4/5
+SF12, BWL=203kHz, CR=4/5
+SF5, BWL=812kHz, CR=4/5
+-
+-
+-
+-
+-
+-
+91
+62.5
+0.292
+87.5
+0.476
+101.5
+-
+-
+-
+-
+-
+-
+b/s
+kb/s
+kb/s
+kb/s
+kb/s
+kb/s
+BWL
+Signal BW, LoRa
+Signal BW , LoRa, RFIO_HF S-band
+Signal BW, LoRa, RFIO_HF 2.4GHz
+Programmable, lowest setting
+Programmable, highest setting
+Programmable, lowest setting
+Programmable, highest setting
+Programmable, lowest setting
+Programmable, highest setting
+-
+-
+-
+-
+-
+-
+62.5
+5002
+125
+500
+203
+812
+2. For RF frequencies below 300MHz, the LoRa signal BW is limited to maximum 250kHz, the data rate being reduced accordingly.
+-
+-
+-
+-
+-
+-
+kHz
+kHz
+kHz
+kHz
+kHz
+kHz
+SF Spreading factor coefficient, LoRa
+chips/symbol = 2^SF
+Programmable, lowest setting
+Programmable, highest setting
+-
+-
+5
+12
+-
+-
+-
+-
+BWF DSB channel filter BW , FSK,
+sub-GHz path
+Programmable, lowest setting
+Programmable, highest setting
+-
+-
+4.8
+467
+-
+-
+kHz
+kHz
+
+
+--- PAGE 17 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+17 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.4.3 Receiver  
+Table 3-8: Receiver Specifications, Sub-GHz Bands (Sheet 1 of 2)
+Symbol Description Conditions Min Typ Max Unit
+FRRXLF RX input frequency Sub-GHz frequency range, LoRa and FSK1 150 - 960 MHz
+ZINRXLF RX input impedance
+Impedance across RFI_N_LF0 / RFI_P_LF02
+433MHz
+868MHz
+920MHz
+-
+-
+-
+29 - j289
+9.4 - j141
+9.5 - j131
+-
+-
+-
+Ohm
+Ohm
+Ohm
+PHNLF1
+PHNLF2
+PHNLF3
+Synthesizer phase noise3,4 
+sub-GHz band
+100kHz offset
+1MHz offset
+10MHz offset
+-
+-
+-
+-102
+-120
+-129
+-
+-
+-
+dBc/Hz
+dBc/Hz
+dBc/Hz
+RXS2F1
+RXS2F2
+RXS2F3
+RXS2F4
+RXS2F5
+Sensitivity 2-FSK
+BRF = 0.6kb/s, FDA = 0.8kHz, BWF = 4kHz
+BRF = 1.2kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 4.8kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 38.4kb/s, FDA = 40kHz, BWF = 160kHz
+BRF = 250kb/s, FDA = 125kHz, BWF = 500kHz
+-
+-
+-
+-
+-
+-123
+-122
+-117.5
+-109
+-103.5
+-
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+dBm
+RXS2F1HP3
+RXS2F2HP3
+RXS2F3HP3
+RXS2F4HP3
+RXS2F5HP3
+Sensitivity 2-FSK,
+RxBoosted = 1
+BRF = 0.6kb/s, FDA = 0.8kHz, BWF = 4kHz
+BRF = 1.2kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 4.8kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 38.4kb/s, FDA = 40kHz, BWF = 160kHz
+BRF = 250kb/s, FDA = 125kHz, BWF = 500kHz
+-
+-
+-
+-
+-
+-125
+-124
+-119
+-111
+-105
+-
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+dBm
+CCRFSK Co-channel rejection, FSK - -8 - dB
+ACRFSK Adjacent channel 
+rejection, FSK Offset = +/- 50kHz - 47 - dB
+BIFSK1
+BIFSK2
+BIFSK3
+Blocking immunity, FSK
+BRF = 4.8 kb/s, FDA = 5kHz, BWF = 20kHz
+Offset = +/- 1MHz
+Offset = +/- 2MHz
+Offset = +/- 10MHz
+-
+-
+-
+67
+70
+80
+-
+-
+-
+dB
+dB
+dB
+IIP3FSK 3rd order input intercept 
+point, FSK Unwanted tones @1MHz and 1.96MHz - -12 - dBm
+IMRFSK Image attenuation, 
+sub-GHz path
+Without IQ calibration
+With IQ calibration
+-
+-
+40
+50
+-
+-
+dB
+dB
+RXSIG Sigfox receive sensitivity BRF = 0.6 kb/s, FDA = 0.8 kHz, BWF = 4 kHz - -125 - dBm
+RXSL1
+RXSL2
+RXSL3
+RXSL4
+RXSL5
+RXSL6
+RXSL7
+RXSL8
+Sensitivity LoRa
+BWL = 62.5kHz, SF = 7
+BWL = 62.5kHz, SF = 12
+BWL = 125kHz, SF = 7
+BWL = 125kHz, SF = 12
+BWL = 250kHz, SF = 7
+BWL = 250kHz, SF = 12
+BWL = 500kHz, SF = 7
+BWL = 500kHz, SF = 12
+-
+-
+-
+-
+-
+-
+-
+-
+-128
+-142
+-125
+-139
+-122
+-136
+-118
+-132
+-
+-
+-
+-
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+
+
+--- PAGE 18 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+18 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+RXSL1HP7
+RXSL2HP7
+RXSL3HP7
+RXSL4HP7
+RXSL5HP7
+RXSL6HP7
+RXSL7HP7
+RXSL8HP7
+Sensitivity LoRa, 
+RxBoosted = 1
+BWL = 62.5kHz, SF = 7
+BWL = 62.5kHz, SF = 12
+BWL = 125kHz, SF = 7
+BWL = 125kHz, SF = 12
+BWL = 250kHz, SF = 7
+BWL = 250kHz, SF = 12
+BWL = 500kHz, SF = 7
+BWL = 500kHz, SF = 12
+-
+-
+-
+-
+-
+-
+-
+-
+-130
+-144
+-127
+-141
+-124
+-138
+-121
+-134
+-
+-
+-
+-
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+CCRLORA1
+CCRLORA2
+Co-channel rejection, 
+LoRa
+SF = 7
+SF = 12
+-
+-
+5
+19
+-
+-
+dB
+dB
+ACRLORA1
+ACRLORA2
+Adjacent channel 
+rejection, LoRa
+Offset = +/- 1.5 x BW_L
+BW_L = 125kHz, SF = 7
+BW_L = 125kHz, SF = 12
+-
+-
+60
+73
+-
+-
+dB
+dB
+BILORA1
+BILORA2
+BILORA3
+BILORA4
+BILORA5
+BILORA6
+Blocking immunity, LoRa, 
+BW_L = 125kHz
+SF =12, offset = +/- 1MHz
+SF =12, offset = +/- 2MHz
+SF =12, offset = +/- 10MHz
+SF =7, offset = +/- 1MHz
+SF =7, offset = +/- 2MHz
+SF =7, offset = +/- 10MHz
+-
+-
+-
+-
+-
+-
+88
+91
+103
+74
+77
+90
+-
+-
+-
+-
+-
+-
+dB
+dB
+dB
+dB
+dB
+dB
+FERR
+Max. tolerated frequency
+offset between Tx and Rx
+SF5 to SF12
+All bandwidths, ±25% of BW. The tighter limit 
+applies (see below)
+- +/- 25% - BW_L
+Max. tolerated frequency
+offset between Tx and Rx
+SF12
+SF11
+SF10
+-50
+-100
+-200
+-
+-
+-
+50
+100
+200
+ppm
+ppm
+ppm
+FDRIFT LoRa frequency drift 
+tolerance
+For sensitivity degradation below 3dB
+BW_L=125kHz, SF12, LowDataRateOptimize = 1 - - 120 Hz/s
+1. LoRa operation is on the 150 - 960MHz band.
+2. Single ended impedance presented at the package level, without the effect of the PCB.
+3. Phase Noise specifications are given for the recommended PLL bandwidth to be used for the specific modulation/ bit rate.
+4. Phase Noise is not constant over frequency, the topology of VCO + DIV used, for two frequencies close to each other, the phase noise could change 
+significantly; the specification covers the worse value.
+Table 3-8: Receiver Specifications, Sub-GHz Bands (Sheet 2 of 2)
+Symbol Description Conditions Min Typ Max Unit
+
+
+--- PAGE 19 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+19 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+Table 3-9: Receiver Specifications, S-Band and 2.4GHz ISM Band  (Sheet 1 of 2)
+Symbol Description Conditions Min Typ Max Unit
+FRRXHF RX input frequency
+S-Band, LoRa 1900 - 2200 MHz
+2.4GHz frequency range, LoRa and FSK 2400 - 2500 MHz
+ZINRXHF RX input impedance Impedance across RFIO_HF, 2.4GHz - 50 + j 0 - Ohm
+RXS2FHF2
+RXS2FHF3
+RXS2FHF4
+RXS2FHF5
+Sensitivity 2-FSK
+BRF = 1.2kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 4.8kb/s, FDA = 5kHz, BWF = 20kHz
+BRF = 38.4kb/s, FDA = 40kHz, BWF = 160kHz
+BRF = 250kb/s, FDA = 125kHz, BWF = 500kHz
+-
+-
+-
+-
+-117
+-112
+-103
+-97.5
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+CCRFSKHF Co-channel rejection, 
+FSK - -8 - dB
+ACRFSKHF1
+ACRFSKHF2
+Adjacent channel 
+rejection, FSK
+Offset= = +/- 50kHz
+Offset= = +/- 1MHz
+-
+-
+33
+58
+-
+-
+dB
+dB
+BIFSKHF1
+BIFSKHF2 Blocking Immunity, FSK Offset= = +/- 2MHz
+Offset= = +/- 10MHz
+-
+-
+63
+77
+-
+-
+dB
+dB
+IMRFSKHF Image attenuation, FSK Without IQ calibration - 23 - dB
+RXSLHF1
+RXSLHF2
+RXSLHF3
+RXSLHF4
+RXSLHF5
+RXSLHF6
+RXSLHF7
+RXSLHF8
+RXSLHF10
+RXSLHF9
+Sensitivity LoRa Signal 
+S-Band
+RxBoosted = 1
+Sensitivity LoRa Signal
+2.4GHz band
+RxBoosted = 1
+BWL = 125kHz, SF = 7
+BWL = 125kHz, SF = 12
+BWL = 250kHz, SF = 7
+BWL = 250kHz, SF = 12
+BWL = 500kHz, SF = 7
+BWL = 500kHz, SF = 12
+BWL = 406kHz, SF = 5
+BWL = 406kHz, SF = 7
+BWL = 812kHz, SF = 5
+BWL = 812kHz, SF = 7
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-118
+-132.5
+-116
+-130
+-112
+-124.5
+-111
+-129
+-108
+-112
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+dBm
+CCRLORAHF1
+CCRLORAHF2
+CCRLORAHF3
+CCRLORAHF4
+Co-channel rejection, 
+LoRa
+BWL = 406kHz, SF = 7
+BWL = 406kHz, SF = 12
+BWL = 812kHz, SF = 7
+BWL = 812kHz, SF = 12
+-
+-
+-
+-
+5
+19
+5
+19
+-
+-
+-
+-
+dB
+dB
+dB
+dB
+ACRLORAHF1
+ACRLORAHF2
+ACRLORAHF3
+ACRLORAHF4
+ACRLORAHF5
+ACRLORAHF6
+ACRLORAHF7
+ACRLORAHF8
+Adjacent channel 
+rejection, LoRa
+BWL = 406kHz, SF=7, Offset = +1.5 x BW_L
+BWL = 406kHz, SF=7, Offset = -1.5 x BW_L
+BWL = 406kHz, SF=12, Offset = +1.5 x BW_L
+BWL = 406kHz, SF=12, Offset = -1.5 x BW_L
+BWL = 812kHz, SF=7, Offset = +1.5 x BW_L
+BWL = 812kHz, SF=7, Offset = -1.5 x BW_L
+BWL = 812kHz, SF=12, Offset = +1.5 x BW_L
+BWL = 812kHz, SF=12, Offset = -1.5 x BW_L
+-
+-
+-
+-
+-
+-
+-
+-
+53
+34
+68
+49
+59
+59
+72
+72
+-
+-
+-
+-
+-
+-
+-
+-
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+
+
+--- PAGE 20 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+20 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+BILORAHF1
+BILORAHF2
+BILORAHF3
+BILORAHF4
+BILORAHF5
+BILORAHF6
+BILORAHF7
+BILORAHF8
+BILORAHF9
+BILORAHF10
+BILORAHF11
+BILORAHF12
+Blocking Immunity, 
+LoRa
+BWL = 406kHz, SF=7, Offset= +/- 1MHz
+BWL = 406kHz, SF=7, Offset= +/- 2MHz
+BWL = 406kHz, SF=7, Offset= +/- 10MHz
+BWL = 406kHz, SF=12, Offset= +/- 1MHz
+BWL = 406kHz, SF=12, Offset= +/- 2MHz
+BWL = 406kHz, SF=12 Offset= +/- 10MHz
+BWL = 812kHz, SF=7, Offset= +/- 1MHz
+BWL = 812kHz, SF=7, Offset= +/- 2MHz
+BWL = 812kHz, SF=7, Offset= +/- 10MHz
+BWL = 812kHz, SF=12, Offset= +/- 1MHz
+BWL = 812kHz, SF=12, Offset= +/- 2MHz
+BWL = 812kHz, SF=12 Offset= +/- 10MHz
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+59
+64
+80
+73
+79
+94
+57
+61
+78
+70
+76
+91
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+dB
+Table 3-9: Receiver Specifications, S-Band and 2.4GHz ISM Band  (Sheet 2 of 2)
+Symbol Description Conditions Min Typ Max Unit
+
+
+--- PAGE 21 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+21 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.4.4 Transmitter
+Table 3-10: Transmitter Specifications, Sub-GHz Path
+Symbol Description Conditions Min Typ Max Unit
+TXOPLP
+TXOPHP Maximum TX power LP PA
+HP PA
++12
++19
++15
++22
+-
+-
+dBm
+dBm
+TXDRPLF1
+TXDRPLF2
+Drop in maximum TX power vs. 
+VDD (1.8 to 3.7V)
+LP PA operating under DC-DC or LDO
+HP PA, operating under battery
+-
+-
+0.5
+6
+-
+-
+dB
+dB
+TXPRNGLF TX power range Programmable in steps of -1dB from 
+maximum TX power - 31 - steps
+TXACCLF TX output power step accuracy - +/- 2 - dB
+TXRMPLF Power amplifier ramping time Programmable, lowest step
+Programmable, highest step
+-
+-
+16
+304
+-
+-
+s
+s
+TXEVM  EVM for LR-FHSS GMSK 488b/s - - -20 dB
+Table 3-11: Transmitter Specifications, S-band and 2.4GHz ISM Band
+Symbol Description Conditions Min Typ Max Unit
+TXOPHF Maximum TX power HF PA 9 +11.5 - dBm
+TXDRPHF Drop in maximum TX power vs. 
+VDD (1.8 to 3.7V) LP PA operating under DC-DC or LDO - 0.5 - dB
+TXPRNGHF TX power range Programmable in steps of -1dB from 
+maximum TX power - 31 - steps
+TXACCHF TX output power step accuracy - +/- 2 - dB
+TXRMPHF Power amplifier ramping time Programmable, lowest step
+Programmable, highest step
+-
+-
+16
+304
+-
+-
+s
+s
+TXEVMHF  EVM for LR-FHSS GMSK 488b/s - - -20 dB
+
+
+--- PAGE 22 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+22 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.5 Reference Oscillator
+Table 3-12: 32MHz Crystal Specifications
+Symbol Description Conditions Min Typ Max Unit
+FXOSCHF Crystal oscillator frequency - 32 - MHz
+CLOADHF Crystal loading capacitance Differential 9.5 10 10.5 pF
+C0XTALHF Crystal shunt capacitance 0.3 0.6 2 pF
+RSXTALHF Crystal series resistance - 30 60 
+CMXTALHF Crystal motional capacitance 1.3 1.89 2.5 fF
+DRIVEHF Drive level - - 100 W
+FRTOLHF Crystal frequency accuracy
+Initial
+Over temperature (-20 to 70oC)
+Aging over 10 years
+-
+-
+-
+-
+-
+-
++/- 10
++/- 10
++/- 10
+ppm
+ppm
+ppm
+Table 3-13: 32MHz TCXO Regulator Specifications
+Symbol Description Conditions Min Typ Max Unit
+CVTCXO External decoupling capacitor for 
+REG_TCXO X5R type recommended 70 100 130 nF
+RVTCXO Equivalent series resistance for CVTCXO 0.1 - 1 Ohm
+VTCXO
+Regulated voltage range for TCXO 
+voltage supply,
+VDDop > VTCXO + 200mV
+RegTcxoTune = 000
+RegTcxoTune = 001
+RegTcxoTune = 111
+-
+-
+-
+1.6
+1.7
+3.3
+-
+-
+-
+V
+V
+V
+ILTCXO Load current for TCXO regulator - 1.5 4 mA
+ATCXO Amplitude voltage for external TCXO 
+applied to XTA pin
+AC coupled through 10pF DC-cut 
+series with 220Ohm 0.4 0.6 1.2 Vpk-pk
+Table 3-14: 32kHz Crystal Specifications
+Symbol Description Conditions Min Typ Max Unit
+FXOSCLF Crystal oscillator frequency 32400 32768 33100 Hz
+CLOADLF Crystal loading capacitance Differential - 9.0 - pF
+C0XTALLF Crystal shunt capacitance 0.7 1.1 2 pF
+RSXTALLF Crystal series resistance 25 45 100 k
+CMXTALLF Crystal motional capacitance 1.5 4.7 8 fF
+DRIVELF Drive level 0.5 W
+FRTOLLF Crystal frequency accuracy
+Initial
+Over temperature (-20 to 70oC)
+Aging over 10 years
+-
+-
+-
+-
+-
+-
++/-20
++/-180
++/-3
+ppm
+ppm
+ppm
+
+
+--- PAGE 23 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+23 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+3.6 Digital I/O, Flash Memory, & Interface Specifications
+3.6.1 Digital I/O Specifications
+3.6.2 Flash Memory Specifications
+The LR1121 embeds a Flash memory for storing the internal firmware, application configuration data, and security keys.
+3.6.3 SPI Interface
+The SPI interface gives access to the configuration register via a synchronous full-duplex protocol corresponding to CPOL = 0 and CPHA = 0
+(clock polarity and phase in Motorola/NXP® Freescale™ nomenclature). Only the slave side is implemented. A transfer is always started by
+a falling edge of NSS. MISO is high impedance when NSS is high. The SPI runs on the external SCK signal to allow high speed operation up to
+16MHz.
+All timings in the following table are given for a maximum load capacitance of 10pF.
+Table 3-15: Digital I/O and NRESET Specifications
+Symbol Description Conditions Min Typ Max Unit
+VIH Input High Voltage 0.7*VBAT - VBAT+0.3 V
+VIL Input Low Voltage -0.3 0.3*VBAT V
+VOH Output High Voltage Imax = 2.5mA 0.9*VBAT VBAT V
+VOL Output Low Voltage Imax = -2.5mA 0 0.1*VBAT V
+Table 3-16: Flash Memory Specifications
+Symbol Description Conditions Min Typ Max Unit
+FEND Flash Memory Endurance Top=-40 to 85°C 10.000 - - Cycles
+FRET Flash Memory Data Retention Top=85°C 10 - - Years
+Table 3-17: SPI Timing Requirements
+Symbol Description Min. Typ. Max.
+t1 NSS falling edge to SCK setup time 31.25 - - ns
+t2 SCK period 61.5 - - ns
+t3 SCK high time 31.25 - - ns
+t4 MOSI to SCK hold time 5 - - ns
+t5 MOSI to SCK setup time 15 - - ns
+t6 NSS falling to MISO delay 0 - 15 ns
+t7 SCK falling to MISO delay 0 - 15 ns
+
+
+--- PAGE 24 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+24 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+4. Application Information
+4.1 Sigfox Transceiver
+The LR1121 supports the transmission of Sigfox packets at both 100 and 600bps, allowing compatibility with Sigfox Radio Configurations
+RC1 to RC7. The LR1121 can also receive Sigfox downlinks.
+No Sigfox protocol stack is embedded inside the LR1121, packet transmission has to be handled directly by the host MCU.
+4.2 LR-FHSS Modulation
+The LR1121 supports LR-FHSS modulation (compliant with the LoRaWAN specification released by the LoRa Alliance), which modulates the
+packet content across several pseudo-random frequencies, providing the following benefits: 
+• In FCC regions, the LR-FHSS can eliminate the dwell-time limitation by intra-packet hopping. It thus allows to use slower data rates, 
+which increases the communication range, and to carry a longer payload. 
+• In ETSI regions, the LR-FHSS can provide improved capacity and an even longer range than LoRa for lower data rate devices where the 
+spectrum is limited such as Europe or India. 
+• The LR-FHSS modulation provides even better robustness in the presence of interferences than LoRa.
+The LR1121 is able to generate LR-FHSS modulated packets on all sub-GHz, S-band and 2.4GHz ISM bands.
+LR-FHSS implementation in the LR1121 is transmit only. 
+4.3 Chip Wakeup Sequence
+The supported wakeup sequence is as follows:
+1. Bring NSS low.
+2. Wait 100µs.
+3. Bring NSS high.
+4. Wait until the BUSY signal falls before executing the next command.
+4.4 Exiting Sleep Mode
+The LR1121 exits the lowest-power Sleep mode with:
+• A falling edge on the NSS signal
+• An RTC Timeout configured in the SleepConfig parameter of the SetSleep() command
+Implementation options are detailed in the User Manual, and both can be combined.
+
+
+--- PAGE 25 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+25 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+4.5 Digital Inputs/Outputs
+The LR1121 features 12 digital input/output (DIO) pins, dedicated to host or sensors/peripherals communication, interruption handling and
+external RF switches or LNA control.
+4.5.1 DIO Configuration
+The LR1121 features a DIO switch matrix (SWM), allowing a reconfiguration of the DIOs depending on the application requirements. For a
+transceiver use case, the LR1121 is controlled by a host MCU, hence the DIOs are dedicated to host communication. In order to reduce the
+constraints on the MCU pin count, five DIOs can be used to control external RF switches or LNAs.
+4.5.2 RF Switch Control
+The LR1121 can control up to 5 external RF switches or LNAs on the RFIO_HF and Sub-GHz RF paths, reducing the number of host controller
+IOs required for the application. This allows you to select application MCUs with a reduced pin count or a smaller footprint and therefore
+design highly integrated solutions. The polarity of the RF switch control signals can be set in each radio mode. By default no DIO is used as
+RF switch control line, all RF switch outputs are kept in High-Z state.
+4.5.3 Reset
+A complete restart of the LR1121 internal firmware can be issued on request by toggling the NRESET pin. It will be automatically followed
+by the standard calibration procedure and any previous context will be lost. The pin should be held low for more than 100μs for the reset
+to occur.
+Table 4-1: LR1121 DIO Mapping
+Pin I/O Name Function
+6 NRESET NRESET
+7  32k_P/ DIO11 32k_P/ NC
+8 32k_N/ DIO10 32k_N/ RFSW4
+9 DIO9 IRQ
+10 DIO8 RFSW3
+11 DIO7 RFSW2
+19 DIO6 RFSW1
+20 DIO5 RFSW0
+21 DIO4 SPI MISO
+22 DIO3 SPI MOSI
+23 DIO2 SPI SCK
+24 DIO1 SPI NSS
+25 DIO0/ BUSY BUSY
+
+
+--- PAGE 26 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+26 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+4.5.4 Host Interrupts
+The LR1121 offers 24 interrupt sources, allowing the host to react to special events in the LR1121 system without the need to poll registers,
+in order to design power optimized applications. 
+Interrupts to the host are signalled through one (or more) IRQ lines configured on the DIOs, and can be masked or cleared using dedicated
+commands. 
+The interrupt status can be read by the host through the 32-bit interrupt status register. They can be cleared by writing a 1 to the respective
+bit.
+4.6 Firmware Upgrade/ Update
+During the manufacturing process, the LR1121 will be provisioned and contain the embedded firmware image. 
+During the product assembly process, the customer will be able to upgrade the full embedded firmware image running on the LR1121 via
+the SPI interface. The bootloader of the LR1121 will authenticate the firmware and will allow further execution. Only firmware images
+provided by Semtech can run on the LR1121. It is advised to flash the device with the latest firmware available.
+The LR1121 can also support patch updates, typically for maintenance in the field. Refer to AN1200.57 for additional information. 
+
+
+--- PAGE 27 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+27 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+4.7 Simplified Reference Schematic
+Figure 4-1: Multi-band EU/US LoRaWAN Using Sub-GHz PAs  
+This section provides a reference schematic example using the LR1121.
+• For additional guidance about 32MHz and 32kHz clock sources, refer to AN1200.74 LoRa Edge™ Clock Requirements.
+11
+22
+33
+44
+55
+66
+77
+99 1010 1111 1212 1313 1414 1515
+2424
+2323
+2222
+2121
+2020
+1919
+1818
+3232 3131 3030 2929 2828 2727 2626
+88
+1616
+2525
+1717
+Matching Network
+LoRa HP PA
+Matching Network
+LoRa HP PA
+Matching Network
+LoRa LP PA
+Matching Network
+LoRa LP PA
+Matching Network
+LoRa RX
+(differential)
+Matching Network
+LoRa RX
+(differential)
+LoRa ANT
+VBAT
+VR_PA
+Harmonics Filter
+2.4GHz
+Harmonics Filter
+2.4GHz
+S-band / 
+2.4GHz ANT
+BUSY
+NSS
+SCK
+MISO
+MOSI
+IRQ
+VBAT
+RFSW3
+RFSW2
+RFSW0
+RFSW1
+TO/FROM HOST
+TO HOST
+NRESET
+DNC
+DNC
+DNC
+DNC
+32MHz 
+crystal
+DNC DNC
+32.768kHz signal / DIO11
+32.768kHz crystal / DIO10
+
+
+--- PAGE 28 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+28 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+4.8 Example Reference Layout
+Figure 4-2: Reference Design Layout 
+/g1/g2/g3/g4/g5/g6/g7
+/g8/g9/g10/g11/g12/g6/g9
+
+
+--- PAGE 29 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+29 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+5. Package Information
+5.1 Package Outline Drawing
+Figure 5-1: Package Outline Drawing
+
+
+
+--- PAGE 30 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+30 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+5.2 Package Marking
+Figure 5-2: Package Marking 
+
+
+--- PAGE 31 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+31 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+5.3 Land Pattern
+Figure 5-3: Land Pattern
+5.4 Reflow Profiles
+Reflow process instructions are available from the Semtech website, at the following address:
+http://www.semtech.com/quality/ir_reflow_profiles.html 
+The device uses a QFN32 5x5mm package, also named MLP package.
+
+
+
+--- PAGE 32 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+32 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+5.5 Thermal Information
+5.6 Tape & Reel Information
+Figure 5-4: Tape & Reel Information
+Table 5-1: Package Thermal Information
+Name Value1
+1. As measured on a 4-layer test board with 9 thermal vias, per the Jedec standard
+Unit
+Theta j-a, Junction to Ambient 26.7 °C/W
+
+
+
+--- PAGE 33 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+33 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+Glossary
+List of Acronyms and their Meaning (Sheet 1 of 2)
+Acronym Meaning
+ACR Adjacent Channel Rejection
+ADC Analog-to-Digital Converter
+AP Access Point
+β Modulation Index
+BER Bit Error Rate
+BR Bit Rate
+BW BandWidth
+BWF FSK BandWidth
+BWL LoRa BandWidth
+CPOL Clock Polarity
+CPHA Clock Phase
+CR Coding Rate
+CRC Cyclical Redundancy Check
+DC-DC Direct Current to Direct Current Converter
+DER Detection Error Rate
+DIO Digital Input / Output
+DSB Double Side Band
+ECO Engineering Change Order
+FDA Frequency Deviation
+FSK Frequency Shift Keying
+GFSK Gaussian Frequency Shift Keying
+GMSK Gaussian Minimum Shift Keying
+IRQ Interrupt Request
+ISM Industrial, Scientific and Medical (radio spectrum)
+LDO Low-Dropout
+LNA Low-Noise Amplifier
+LoRa® Long Range Communication
+The LoRa® Mark is a registered trademark of the Semtech Corporation
+
+
+--- PAGE 34 ---
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+34 of 35
+Semtech
+Proprietary & Confidential
+LR1121
+www.semtech.com
+ 
+LR-FHSS Long Range Frequency Hopping Spread Spectrum
+MISO Master Input Slave Output
+MOSI Master Output Slave Input
+MSK Minimum-Shift Keying
+NSS Slave Select active low
+PA Power Amplifier
+PER Packet Error Rate
+PLL Phase-Locked Loop
+POR Power On  Reset
+RC13M 13MHz Resistance-Capacitance Oscillator
+RC64k 64kHz Resistance-Capacitance Oscillator
+RFO Radio Frequency Output
+RTC Real-Time Clock
+SCK Serial Clock
+SF Spreading Factor
+SPI Serial Peripheral Interface
+TCXO Temperature-Compensated Crystal Oscillator
+XOSC Crystal Oscillator
+List of Acronyms and their Meaning (Sheet 2 of 2)
+Acronym Meaning
+
+
+--- PAGE 35 ---
+Important Notice
+Information relating to this product and the application or design described herein is believed to be reliable, 
+however such information is provided as a guide only and Semtech assumes no liability for any errors in this 
+document, or for the application or design described herein.
+Semtech reserves the right to make changes to the product or this document at any time without notice. Buyers 
+should obtain the latest relevant information before placing orders and should verify that such information is 
+current and complete. Semtech warrants performance of its products to the specifications applicable at the time 
+of sale, and all sales are made in accordance with Semtech's standard terms and conditions of sale.
+SEMTECH PRODUCTS ARE NOT DESIGNED, INTENDED, AUTHORIZED OR WARRANTED TO BE SUITABLE FOR USE 
+IN LIFE-SUPPORT APPLICATIONS, DEVICES OR SYSTEMS, OR IN NUCLEAR APPLICATIONS IN WHICH THE FAILURE 
+COULD BE REASONABLY EXPECTED TO RESULT IN PERSONAL INJURY, LOSS OF LIFE OR SEVERE PROPERTY OR 
+ENVIRONMENTAL DAMAGE. INCLUSION OF SEMTECH PRODUCTS IN SUCH APPLICATIONS IS UNDERSTOOD TO BE
+UNDERTAKEN SOLELY AT THE CUSTOMER'S OWN RISK. Should a customer purchase or use Semtech products for 
+any such unauthorized application, the customer shall indemnify and hold Semtech and its officers, employees, 
+subsidiaries, affiliates, and distributors harmless against all claims, costs damages and attorney fees which could 
+arise.
+The Semtech name and logo are registered trademarks of the Semtech Corporation. All other trademarks and 
+trade names mentioned may be marks and names of Semtech or their respective companies. Semtech reserves 
+the right to make changes to, or discontinue any products described in this document without further notice. 
+Semtech makes no warranty, representation or guarantee, express or implied, regarding the suitability of its 
+products for any particular purpose. All rights reserved.
+© Semtech 2023
+35 of 35
+Semtech
+35Proprietary & Confidential
+35
+ 
+LR1121
+Datasheet Rev 2.0
+DS.LR1121.W.APP Dec 2023
+LR1121
+www.semtech.com

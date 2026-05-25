@@ -1,0 +1,2 @@
+started_at,profile,window_s,overall,mobile_result,mobile_pdr,mobile_rssi,mobile_snr,mobile_rx,mobile_missed,mobile_tx,entrance_result,entrance_pdr,entrance_rssi,entrance_snr,entrance_rx,entrance_missed,entrance_tx,entrance_rtt_ms,mobile_node,entrance_node
+2026-05-22T20:13:49,2,10,INCOMPLETE,PASS,100.0,-105.0,5.5,2,0,5,,,,,,,,,76E6,

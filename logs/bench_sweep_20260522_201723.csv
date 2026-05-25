@@ -1,0 +1,4 @@
+started_at,profile,window_s,overall,mobile_result,mobile_pdr,mobile_rssi,mobile_snr,mobile_rx,mobile_missed,mobile_tx,entrance_result,entrance_pdr,entrance_rssi,entrance_snr,entrance_rx,entrance_missed,entrance_tx,entrance_rtt_ms,mobile_node,entrance_node
+2026-05-22T20:17:28,2,10,PASS,PASS,100.0,-108.0,2.5,11,0,14,PASS,100.0,-106.0,3.7,13,0,13,90,76E6,DAD5
+2026-05-22T20:17:45,3,10,FAIL,FAIL,0.0,-105.0,5.2,14,0,19,FAIL,0.0,-103.0,6.2,15,0,27,89,76E6,DAD5
+2026-05-22T20:18:02,4,10,FAIL,FAIL,0.0,-104.0,5.5,16,0,24,FAIL,0.0,-103.0,6.0,18,0,40,86,76E6,DAD5

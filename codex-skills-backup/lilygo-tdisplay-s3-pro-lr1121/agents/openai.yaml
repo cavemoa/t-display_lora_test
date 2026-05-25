@@ -1,0 +1,4 @@
+interface:
+  display_name: "LilyGO T-Display S3 Pro LR1121"
+  short_description: "ESP32-S3 PlatformIO board workflow"
+  default_prompt: "Use $lilygo-tdisplay-s3-pro-lr1121 to set up, build, upload, or debug a LilyGO T-Display S3 Pro LR1121 PlatformIO project."

@@ -1,0 +1,7 @@
+started_at,profile,run,runs,window_s,overall,entrance_result,peer_result,entrance_pdr,entrance_rssi,entrance_snr,entrance_rx,entrance_missed,entrance_tx,entrance_rtt_ms,entrance_node,peer_node
+2026-05-23T18:56:55,1,1,1,30,FAIL,FAIL,,33.3,-113.0,-13.0,20,18,26,0ms,76E6,DAD5
+2026-05-23T18:57:46,2,1,1,30,FAIL,PASS,,92.8,-113.0,-14.0,51,2,60,0ms,76E6,DAD5
+2026-05-23T18:58:38,5,1,1,30,INCOMPLETE,,,,,,,,,,,
+2026-05-23T18:59:29,7,1,1,30,FAIL,PASS,,86.2,-113.0,-12.7,83,4,97,0ms,76E6,DAD5
+2026-05-23T19:00:21,8,1,1,30,FAIL,FAIL,,0.0,-113.0,-12.0,88,0,105,0ms,76E6,DAD5
+2026-05-23T19:01:12,9,1,1,30,FAIL,FAIL,,0.0,-113.0,-12.2,92,0,112,0ms,76E6,DAD5

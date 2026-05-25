@@ -1,0 +1,9 @@
+started_at,profile,run,runs,window_s,overall,connected_result,peer_result,peer_confirmed,connected_pdr,connected_rssi,connected_snr,connected_rx,connected_missed,connected_tx,connected_rtt_ms,connected_node,peer_node
+2026-05-24T20:16:28,5,1,1,10,PASS,PASS,PASS,yes,100.0,-22.0,13.7,26,0,31,0ms,76E6,DAD5
+2026-05-24T20:16:45,6,1,1,10,PASS,PASS,PASS,yes,100.0,-22.0,14.2,39,0,48,0ms,76E6,DAD5
+2026-05-24T20:17:02,7,1,1,10,PASS,PASS,PASS,yes,100.0,-22.0,11.7,51,0,64,0ms,76E6,DAD5
+2026-05-24T20:17:19,8,1,1,10,PASS,PASS,PASS,yes,87.5,-22.0,7.7,60,1,77,0ms,76E6,DAD5
+2026-05-24T20:17:39,9,1,1,10,PASS,PASS,PASS,yes,100.0,-22.0,10.2,71,0,92,0ms,76E6,DAD5
+2026-05-24T20:17:59,10,1,1,10,FAIL,FAIL,,no,0.0,-22.0,11.2,72,0,97,0ms,76E6,DAD5
+2026-05-24T20:18:30,11,1,1,10,PASS,PASS,PASS,yes,90.0,-28.0,13.7,84,1,114,0ms,76E6,DAD5
+2026-05-24T20:18:47,12,1,1,10,PASS,PASS,PASS,yes,100.0,-32.0,13.7,98,0,132,0ms,76E6,DAD5

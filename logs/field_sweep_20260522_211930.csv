@@ -1,0 +1,3 @@
+started_at,profile,run,runs,window_s,overall,entrance_result,peer_result,entrance_pdr,entrance_rssi,entrance_snr,entrance_rx,entrance_missed,entrance_tx,entrance_rtt_ms,entrance_node,peer_node
+2026-05-22T21:20:07,1,1,1,10,FAIL,FAIL,,0.0,0.0,0.0,0,0,6,0ms,76E6,0000
+2026-05-22T21:20:38,2,1,1,10,FAIL,FAIL,,0.0,0.0,0.0,0,0,9,0ms,76E6,0000

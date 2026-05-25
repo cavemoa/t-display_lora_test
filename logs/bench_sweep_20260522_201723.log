@@ -1,0 +1,380 @@
+2026-05-22T20:17:23.770,entrance,ESP-ROM:esp32s3-20210327
+2026-05-22T20:17:23.770,entrance,Build:Mar 27 2021
+2026-05-22T20:17:23.770,entrance,rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+2026-05-22T20:17:23.770,entrance,Saved PC:0x42033462
+2026-05-22T20:17:23.770,entrance,SPIWP:0xee
+2026-05-22T20:17:23.770,entrance,mode:DIO, clock div:1
+2026-05-22T20:17:23.770,entrance,load:0x3fce3808,len:0x4bc
+2026-05-22T20:17:23.770,entrance,load:0x403c9700,len:0xbd8
+2026-05-22T20:17:23.770,entrance,load:0x403cc700,len:0x2a0c
+2026-05-22T20:17:23.770,entrance,entry 0x403c98d0
+2026-05-22T20:17:23.772,mobile,ESP-ROM:esp32s3-20210327
+2026-05-22T20:17:23.772,mobile,Build:Mar 27 2021
+2026-05-22T20:17:23.772,mobile,rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+2026-05-22T20:17:23.772,mobile,Saved PC:0x42033456
+2026-05-22T20:17:23.772,mobile,SPIWP:0xee
+2026-05-22T20:17:23.772,mobile,mode:DIO, clock div:1
+2026-05-22T20:17:23.772,mobile,load:0x3fce3808,len:0x4bc
+2026-05-22T20:17:23.794,mobile,load:0x403c9700,len:0xbd8
+2026-05-22T20:17:23.794,mobile,load:0x403cc700,len:0x2a0c
+2026-05-22T20:17:23.794,mobile,entry 0x403c98d0
+2026-05-22T20:17:23.880,entrance,[boot] setup start
+2026-05-22T20:17:23.880,entrance,[boot] haptic begin
+2026-05-22T20:17:23.880,entrance,[boot] radio pins prepare
+2026-05-22T20:17:23.880,entrance,[boot] input begin
+2026-05-22T20:17:23.905,mobile,[boot] setup start
+2026-05-22T20:17:23.905,mobile,[boot] haptic begin
+2026-05-22T20:17:23.905,mobile,[boot] radio pins prepare
+2026-05-22T20:17:23.905,mobile,[boot] input begin
+2026-05-22T20:17:24.198,entrance,[boot] power begin
+2026-05-22T20:17:24.198,entrance,[boot] settings begin
+2026-05-22T20:17:24.198,entrance,[boot] display begin
+2026-05-22T20:17:24.225,mobile,[boot] power begin
+2026-05-22T20:17:24.225,mobile,[boot] settings begin
+2026-05-22T20:17:24.225,mobile,[boot] display begin
+2026-05-22T20:17:24.870,entrance,[boot] state begin
+2026-05-22T20:17:24.870,entrance,[boot] app draw before radio
+2026-05-22T20:17:24.870,entrance,T-Display S3 Pro LR1121 cave LoRa test
+2026-05-22T20:17:24.870,entrance,firmware_ui=UI3 screens=3 buttons=IO12-prev,IO16-next
+2026-05-22T20:17:24.870,entrance,role=ENTRANCE node=DAD5 settings=ok role_override=off
+2026-05-22T20:17:24.870,entrance,chip=ESP32-S3 cpu=240MHz flash=16777216 psram=yes
+2026-05-22T20:17:24.870,entrance,display=ok radio=failed touch=ok power=ok
+2026-05-22T20:17:24.870,entrance,power=id=0x0C input=5100mV battery=4224mV system=4244mV charge=not charging current=0mA
+2026-05-22T20:17:24.870,entrance,settings=region=NZ/AU 915,profile_id=1,auto_test=off,haptic=on
+2026-05-22T20:17:24.870,entrance,radio_config=auto_start=on,rx=on,ui_start=on
+2026-05-22T20:17:24.870,entrance,profile=NZ915-SF9-P20,915.0MHz,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:24.870,entrance,csv,time_ms,role,node,peer,state,tx,rx,seq,missed,dupes,short_pdr,long_pdr,rtt_ms,two_way_age_ms,profile,test_state,test_remaining_ms,rssi_dbm,snr_db,battery_mv,touch_x,touch_y
+2026-05-22T20:17:24.884,mobile,[boot] state begin
+2026-05-22T20:17:24.884,mobile,[boot] app draw before radio
+2026-05-22T20:17:24.884,mobile,T-Display S3 Pro LR1121 cave LoRa test
+2026-05-22T20:17:24.884,mobile,firmware_ui=UI3 screens=3 buttons=IO12-prev,IO16-next
+2026-05-22T20:17:24.884,mobile,role=MOBILE node=76E6 settings=ok role_override=off
+2026-05-22T20:17:24.884,mobile,chip=ESP32-S3 cpu=240MHz flash=16777216 psram=yes
+2026-05-22T20:17:24.884,mobile,display=ok radio=failed touch=ok power=ok
+2026-05-22T20:17:24.884,mobile,power=id=0x0C input=5000mV battery=3864mV system=3864mV charge=fast charge current=500mA
+2026-05-22T20:17:24.884,mobile,settings=region=NZ/AU 915,profile_id=1,auto_test=off,haptic=on
+2026-05-22T20:17:24.884,mobile,radio_config=auto_start=on,rx=on,ui_start=on
+2026-05-22T20:17:24.884,mobile,profile=NZ915-SF9-P20,915.0MHz,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:24.884,mobile,csv,time_ms,role,node,peer,state,tx,rx,seq,missed,dupes,short_pdr,long_pdr,rtt_ms,two_way_age_ms,profile,test_state,test_remaining_ms,rssi_dbm,snr_db,battery_mv,touch_x,touch_y
+2026-05-22T20:17:24.948,entrance,[boot] radio preflight
+2026-05-22T20:17:24.973,mobile,[boot] radio preflight
+2026-05-22T20:17:25.258,entrance,[radio] preflight ok
+2026-05-22T20:17:25.258,entrance,[boot] radio begin
+2026-05-22T20:17:25.258,entrance,[radio] LR1121 init
+2026-05-22T20:17:25.281,mobile,[radio] preflight ok
+2026-05-22T20:17:25.281,mobile,[boot] radio begin
+2026-05-22T20:17:25.281,mobile,[radio] LR1121 init
+2026-05-22T20:17:25.638,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:25.680,entrance,[radio] ready
+2026-05-22T20:17:25.680,entrance,[boot] app ready
+2026-05-22T20:17:25.680,entrance,T-Display S3 Pro LR1121 cave LoRa test
+2026-05-22T20:17:25.680,entrance,firmware_ui=UI3 screens=3 buttons=IO12-prev,IO16-next
+2026-05-22T20:17:25.680,entrance,role=ENTRANCE node=DAD5 settings=ok role_override=off
+2026-05-22T20:17:25.680,entrance,chip=ESP32-S3 cpu=240MHz flash=16777216 psram=yes
+2026-05-22T20:17:25.680,entrance,display=ok radio=ok touch=ok power=ok
+2026-05-22T20:17:25.680,entrance,power=id=0x0C input=5100mV battery=4224mV system=4244mV charge=not charging current=0mA
+2026-05-22T20:17:25.680,entrance,settings=region=NZ/AU 915,profile_id=1,auto_test=off,haptic=on
+2026-05-22T20:17:25.680,entrance,radio_config=auto_start=on,rx=on,ui_start=on
+2026-05-22T20:17:25.680,entrance,profile=NZ915-SF9-P20,915.0MHz,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:25.680,entrance,csv,time_ms,role,node,peer,state,tx,rx,seq,missed,dupes,short_pdr,long_pdr,rtt_ms,two_way_age_ms,profile,test_state,test_remaining_ms,rssi_dbm,snr_db,battery_mv,touch_x,touch_y
+2026-05-22T20:17:25.694,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:25.694,mobile,[radio] ready
+2026-05-22T20:17:25.694,mobile,[boot] app ready
+2026-05-22T20:17:25.694,mobile,T-Display S3 Pro LR1121 cave LoRa test
+2026-05-22T20:17:25.694,mobile,firmware_ui=UI3 screens=3 buttons=IO12-prev,IO16-next
+2026-05-22T20:17:25.694,mobile,role=MOBILE node=76E6 settings=ok role_override=off
+2026-05-22T20:17:25.694,mobile,chip=ESP32-S3 cpu=240MHz flash=16777216 psram=yes
+2026-05-22T20:17:25.694,mobile,display=ok radio=ok touch=ok power=ok
+2026-05-22T20:17:25.694,mobile,power=id=0x0C input=5000mV battery=3864mV system=3864mV charge=fast charge current=500mA
+2026-05-22T20:17:25.694,mobile,settings=region=NZ/AU 915,profile_id=1,auto_test=off,haptic=on
+2026-05-22T20:17:25.694,mobile,radio_config=auto_start=on,rx=on,ui_start=on
+2026-05-22T20:17:25.694,mobile,profile=NZ915-SF9-P20,915.0MHz,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:25.694,mobile,csv,time_ms,role,node,peer,state,tx,rx,seq,missed,dupes,short_pdr,long_pdr,rtt_ms,two_way_age_ms,profile,test_state,test_remaining_ms,rssi_dbm,snr_db,battery_mv,touch_x,touch_y
+2026-05-22T20:17:26.417,entrance,bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,power=20,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+2026-05-22T20:17:26.417,entrance,[serial] radio on
+2026-05-22T20:17:26.417,entrance,bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,power=20,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+2026-05-22T20:17:26.417,entrance,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:26.417,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.417,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.417,entrance,[serial] profile apply
+2026-05-22T20:17:26.417,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:26.417,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:26.417,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.417,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.417,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.417,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=NO SIGNAL,test=IDLE,profile=1,active_profile=1,sf=9,power=20,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+2026-05-22T20:17:26.444,mobile,[serial] radio on
+2026-05-22T20:17:26.444,mobile,bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=NO SIGNAL,test=IDLE,profile=1,active_profile=1,sf=9,power=20,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+2026-05-22T20:17:26.444,mobile,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:26.444,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,[serial] profile apply
+2026-05-22T20:17:26.444,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:26.444,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:26.444,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.444,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:26.804,entrance,[app] beacon seq=1
+2026-05-22T20:17:26.875,mobile,[app] rx BEACON seq=1 from=DAD5 missed=0 rtt=0ms two_way_age=0ms rssi=-105.0 snr=5.0
+2026-05-22T20:17:26.962,entrance,[app] rx ACK seq=1 from=76E6 missed=0 rtt=147ms two_way_age=0ms rssi=-103.0 snr=6.2
+2026-05-22T20:17:26.964,mobile,[app] ack seq=1 to=DAD5
+2026-05-22T20:17:29.280,mobile,[ui] selected profile=2 NZ915-SF9-P17
+2026-05-22T20:17:29.280,mobile,profile_selected,id=2,name=NZ915-SF9-P17,freq=915.0,bw=500kHz,sf=9,cr=6,power=17dBm,crc=on
+2026-05-22T20:17:29.280,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:29.280,mobile,[serial] start test window=10s
+2026-05-22T20:17:29.389,entrance,[app] rx PROBE seq=1 from=76E6 missed=0 rtt=147ms two_way_age=2419ms rssi=-103.0 snr=6.2
+2026-05-22T20:17:29.391,mobile,[app] tx PROBE seq=1 profile=2 window=10s result=0
+2026-05-22T20:17:29.478,entrance,[app] tx PROFILE_SET seq=2 profile=2 window=10s result=0
+2026-05-22T20:17:29.492,mobile,[app] tx PROFILE_SET seq=2 profile=2 window=10s result=0
+2026-05-22T20:17:29.492,mobile,[test] manual profile=2 window=10s change_in=3000ms
+2026-05-22T20:17:29.492,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=STABLE,display=TEST SET,test=PENDING,profile=2,active_profile=1,sf=9,power=17,window=10s,remaining=0ms,tx=3,rx=1,miss=0,pdr=100.0,rssi=-105.0,snr=5.0,rtt=0ms,radio=ok
+2026-05-22T20:17:30.726,entrance,csv,6956,ENTRANCE,DAD5,76E6,STABLE,2,2,1,0,1,100.0,100.0,147,3760,1,PENDING,0,-103.0,6.2,4224,0,0
+2026-05-22T20:17:30.730,mobile,csv,6955,MOBILE,76E6,DAD5,STABLE,3,1,1,0,0,100.0,100.0,0,3774,2,PENDING,0,-105.0,5.0,3844,0,0
+2026-05-22T20:17:31.892,entrance,[app] beacon seq=3
+2026-05-22T20:17:31.995,entrance,[app] rx ACK seq=3 from=76E6 missed=1 rtt=90ms two_way_age=0ms rssi=-103.0 snr=6.2
+2026-05-22T20:17:31.997,mobile,[app] rx BEACON seq=3 from=DAD5 missed=1 rtt=0ms two_way_age=4942ms rssi=-105.0 snr=5.2
+2026-05-22T20:17:31.997,mobile,[app] ack seq=3 to=DAD5
+2026-05-22T20:17:32.294,mobile,[radio] profile #2 NZ915-SF9-P17 915.0 MHz BW 500 kHz SF9 CR6 P17 dBm CRC on
+2026-05-22T20:17:32.294,mobile,[profile] active id=2 NZ915-SF9-P17
+2026-05-22T20:17:32.294,mobile,[test] running MANUAL profile=2 window=10s
+2026-05-22T20:17:32.380,entrance,[radio] profile #2 NZ915-SF9-P17 915.0 MHz BW 500 kHz SF9 CR6 P17 dBm CRC on
+2026-05-22T20:17:32.380,entrance,[profile] active id=2 NZ915-SF9-P17
+2026-05-22T20:17:32.380,entrance,[test] running MANUAL profile=2 window=10s
+2026-05-22T20:17:33.005,entrance,[app] beacon seq=4
+2026-05-22T20:17:33.007,mobile,[app] rx BEACON seq=4 from=DAD5 missed=1 rtt=0ms two_way_age=1003ms rssi=-108.0 snr=2.2
+2026-05-22T20:17:33.089,entrance,[app] rx ACK seq=4 from=76E6 missed=1 rtt=90ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:33.091,mobile,[app] ack seq=4 to=DAD5
+2026-05-22T20:17:34.088,entrance,[app] beacon seq=5
+2026-05-22T20:17:34.172,entrance,[app] rx ACK seq=5 from=76E6 missed=1 rtt=87ms two_way_age=0ms rssi=-106.0 snr=3.7
+2026-05-22T20:17:34.174,mobile,[app] rx BEACON seq=5 from=DAD5 missed=1 rtt=0ms two_way_age=1000ms rssi=-108.0 snr=2.5
+2026-05-22T20:17:34.174,mobile,[app] ack seq=5 to=DAD5
+2026-05-22T20:17:35.191,entrance,[app] beacon seq=6
+2026-05-22T20:17:35.273,entrance,[app] rx ACK seq=6 from=76E6 missed=1 rtt=87ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:35.275,mobile,[app] rx BEACON seq=6 from=DAD5 missed=1 rtt=0ms two_way_age=1003ms rssi=-108.0 snr=2.5
+2026-05-22T20:17:35.275,mobile,[app] ack seq=6 to=DAD5
+2026-05-22T20:17:35.712,entrance,csv,11957,ENTRANCE,DAD5,76E6,TWO-WAY,6,6,6,1,1,83.3,83.3,87,448,2,MANUAL,6667,-106.0,3.5,3924,0,0
+2026-05-22T20:17:36.276,entrance,[app] beacon seq=7
+2026-05-22T20:17:36.278,mobile,csv,11958,MOBILE,76E6,DAD5,TWO-WAY,7,5,6,1,0,83.3,83.3,0,463,2,MANUAL,6561,-108.0,2.5,3844,0,0
+2026-05-22T20:17:36.278,mobile,[app] rx BEACON seq=7 from=DAD5 missed=1 rtt=0ms two_way_age=1000ms rssi=-108.0 snr=2.2
+2026-05-22T20:17:36.361,entrance,[app] rx ACK seq=7 from=76E6 missed=1 rtt=87ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:36.363,mobile,[app] ack seq=7 to=DAD5
+2026-05-22T20:17:37.367,entrance,[app] beacon seq=8
+2026-05-22T20:17:37.369,mobile,[app] rx BEACON seq=8 from=DAD5 missed=1 rtt=0ms two_way_age=999ms rssi=-108.0 snr=2.5
+2026-05-22T20:17:37.453,entrance,[app] rx ACK seq=8 from=76E6 missed=1 rtt=87ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:37.453,mobile,[app] ack seq=8 to=DAD5
+2026-05-22T20:17:38.456,entrance,[app] beacon seq=9
+2026-05-22T20:17:38.543,mobile,[app] rx BEACON seq=9 from=DAD5 missed=1 rtt=0ms two_way_age=999ms rssi=-108.0 snr=2.2
+2026-05-22T20:17:38.543,mobile,[app] ack seq=9 to=DAD5
+2026-05-22T20:17:38.586,entrance,[app] rx ACK seq=9 from=76E6 missed=1 rtt=133ms two_way_age=0ms rssi=-107.0 snr=3.5
+2026-05-22T20:17:39.543,entrance,[app] beacon seq=10
+2026-05-22T20:17:39.545,mobile,[app] rx BEACON seq=10 from=DAD5 missed=1 rtt=0ms two_way_age=999ms rssi=-108.0 snr=2.5
+2026-05-22T20:17:39.629,mobile,[app] ack seq=10 to=DAD5
+2026-05-22T20:17:39.649,entrance,[app] rx ACK seq=10 from=76E6 missed=1 rtt=106ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:40.633,entrance,[app] beacon seq=11
+2026-05-22T20:17:40.635,mobile,[app] rx BEACON seq=11 from=DAD5 missed=1 rtt=0ms two_way_age=999ms rssi=-108.0 snr=2.2
+2026-05-22T20:17:40.720,entrance,csv,16958,ENTRANCE,DAD5,76E6,STABLE,11,10,10,1,1,90.0,90.0,106,1065,2,MANUAL,1666,-106.0,3.5,4104,0,0
+2026-05-22T20:17:40.720,entrance,[app] rx ACK seq=11 from=76E6 missed=1 rtt=88ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:40.721,mobile,[app] ack seq=11 to=DAD5
+2026-05-22T20:17:40.783,mobile,csv,17014,MOBILE,76E6,DAD5,STABLE,12,10,11,1,0,90.9,90.9,0,63,2,MANUAL,1505,-108.0,2.2,3844,0,0
+2026-05-22T20:17:41.736,entrance,[app] beacon seq=12
+2026-05-22T20:17:41.738,mobile,[app] rx BEACON seq=12 from=DAD5 missed=1 rtt=0ms two_way_age=1003ms rssi=-108.0 snr=2.5
+2026-05-22T20:17:41.820,entrance,[app] rx ACK seq=12 from=76E6 missed=1 rtt=90ms two_way_age=0ms rssi=-106.0 snr=3.5
+2026-05-22T20:17:41.820,mobile,[app] ack seq=12 to=DAD5
+2026-05-22T20:17:42.390,entrance,[test] peer result=PASS profile=2
+2026-05-22T20:17:42.390,entrance,[app] rx PROFILE_RESULT seq=3 from=76E6 missed=1 rtt=90ms two_way_age=564ms rssi=-106.0 snr=3.7
+2026-05-22T20:17:42.397,mobile,[app] tx PROFILE_RESULT seq=3 profile=2 window=10s result=1
+2026-05-22T20:17:42.397,mobile,[test] PASS profile=2 pdr=100.0 missed=0 rtt=0ms
+2026-05-22T20:17:42.397,mobile,bench_result_pass,role=MOBILE,node=76E6,peer=DAD5,link=STABLE,display=PASS,test=PASS,profile=2,active_profile=2,sf=9,power=17,window=10s,remaining=0ms,tx=14,rx=11,miss=0,pdr=100.0,rssi=-108.0,snr=2.5,rtt=0ms,radio=ok
+2026-05-22T20:17:42.397,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:42.397,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:42.397,mobile,[test] result held=PASS recovery profile=1
+2026-05-22T20:17:42.488,entrance,[app] tx PROFILE_RESULT seq=13 profile=2 window=10s result=1
+2026-05-22T20:17:42.488,entrance,[test] PASS profile=2 pdr=100.0 missed=0 rtt=90ms
+2026-05-22T20:17:42.490,entrance,bench_result_pass,role=ENTRANCE,node=DAD5,peer=76E6,link=STABLE,display=PASS,test=PASS,profile=2,active_profile=2,sf=9,power=17,window=10s,remaining=0ms,tx=13,rx=13,miss=0,pdr=100.0,rssi=-106.0,snr=3.7,rtt=90ms,radio=ok
+2026-05-22T20:17:42.490,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:42.490,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:42.490,entrance,[test] result held=PASS recovery profile=1
+2026-05-22T20:17:42.492,mobile,[test] peer result=PASS profile=2
+2026-05-22T20:17:42.492,mobile,[app] rx PROFILE_RESULT seq=13 from=DAD5 missed=1 rtt=0ms two_way_age=654ms rssi=-108.0 snr=2.0
+2026-05-22T20:17:43.110,entrance,[serial] radio on
+2026-05-22T20:17:43.110,entrance,bench,role=ENTRANCE,node=DAD5,peer=76E6,link=STABLE,display=PASS,test=PASS,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=13,rx=13,miss=0,pdr=100.0,rssi=-106.0,snr=3.7,rtt=90ms,radio=ok
+2026-05-22T20:17:43.110,entrance,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:43.110,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.110,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.110,entrance,[app] beacon seq=14
+2026-05-22T20:17:43.110,entrance,[serial] profile apply
+2026-05-22T20:17:43.110,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:43.110,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:43.110,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.110,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.110,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.110,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.119,mobile,[serial] radio on
+2026-05-22T20:17:43.119,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=STABLE,display=PASS,test=PASS,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=14,rx=12,miss=0,pdr=100.0,rssi=-108.0,snr=2.0,rtt=0ms,radio=ok
+2026-05-22T20:17:43.119,mobile,[app] rx BEACON seq=14 from=DAD5 missed=1 rtt=0ms two_way_age=1042ms rssi=-105.0 snr=5.2
+2026-05-22T20:17:43.119,mobile,[app] ack seq=14 to=DAD5
+2026-05-22T20:17:43.119,mobile,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:43.119,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.119,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.119,mobile,[serial] profile apply
+2026-05-22T20:17:43.119,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:43.119,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:43.121,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.121,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.163,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:43.163,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:46.003,entrance,csv,21961,ENTRANCE,DAD5,76E6,STABLE,14,13,3,1,2,91.6,91.6,90,3900,1,PASS,0,-106.0,3.7,4224,0,0
+2026-05-22T20:17:46.007,mobile,[ui] selected profile=3 NZ915-SF9-P14
+2026-05-22T20:17:46.007,mobile,profile_selected,id=3,name=NZ915-SF9-P14,freq=915.0,bw=500kHz,sf=9,cr=6,power=14dBm,crc=on
+2026-05-22T20:17:46.007,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:46.007,mobile,csv,22015,MOBILE,76E6,DAD5,STABLE,15,13,14,1,0,92.8,92.8,0,2837,3,PASS,0,-105.0,5.2,3844,0,0
+2026-05-22T20:17:46.007,mobile,[serial] start test window=10s
+2026-05-22T20:17:46.115,mobile,[app] tx PROBE seq=4 profile=3 window=10s result=0
+2026-05-22T20:17:46.137,entrance,[app] rx PROBE seq=4 from=76E6 missed=1 rtt=90ms two_way_age=4308ms rssi=-103.0 snr=6.2
+2026-05-22T20:17:46.207,mobile,[app] tx PROFILE_SET seq=5 profile=3 window=10s result=0
+2026-05-22T20:17:46.207,mobile,[test] manual profile=3 window=10s change_in=3000ms
+2026-05-22T20:17:46.207,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=STABLE,display=TEST SET,test=PENDING,profile=3,active_profile=1,sf=9,power=14,window=10s,remaining=0ms,tx=17,rx=13,miss=0,pdr=100.0,rssi=-105.0,snr=5.2,rtt=0ms,radio=ok
+2026-05-22T20:17:46.229,entrance,[app] tx PROFILE_SET seq=15 profile=3 window=10s result=0
+2026-05-22T20:17:47.962,entrance,[app] beacon seq=16
+2026-05-22T20:17:48.052,entrance,[app] rx ACK seq=16 from=76E6 missed=4 rtt=89ms two_way_age=0ms rssi=-103.0 snr=6.2
+2026-05-22T20:17:48.052,mobile,[app] rx BEACON seq=16 from=DAD5 missed=2 rtt=0ms two_way_age=5002ms rssi=-105.0 snr=5.2
+2026-05-22T20:17:48.052,mobile,[app] ack seq=16 to=DAD5
+2026-05-22T20:17:49.011,mobile,[radio] profile #3 NZ915-SF9-P14 915.0 MHz BW 500 kHz SF9 CR6 P14 dBm CRC on
+2026-05-22T20:17:49.034,mobile,[profile] active id=3 NZ915-SF9-P14
+2026-05-22T20:17:49.034,mobile,[test] running MANUAL profile=3 window=10s
+2026-05-22T20:17:49.055,entrance,[app] beacon seq=17
+2026-05-22T20:17:49.140,entrance,[radio] profile #3 NZ915-SF9-P14 915.0 MHz BW 500 kHz SF9 CR6 P14 dBm CRC on
+2026-05-22T20:17:49.140,entrance,[profile] active id=3 NZ915-SF9-P14
+2026-05-22T20:17:49.141,entrance,[test] running MANUAL profile=3 window=10s
+2026-05-22T20:17:50.133,entrance,[app] beacon seq=18
+2026-05-22T20:17:50.717,entrance,csv,26962,ENTRANCE,DAD5,76E6,TWO-WAY,18,15,16,4,3,75.0,75.0,89,2676,3,MANUAL,8419,-103.0,6.2,3784,0,0
+2026-05-22T20:17:50.800,mobile,csv,27017,MOBILE,76E6,DAD5,TWO-WAY,18,14,16,2,0,87.5,87.5,0,2746,3,MANUAL,8231,-105.0,5.2,3844,0,0
+2026-05-22T20:17:51.232,entrance,[app] beacon seq=19
+2026-05-22T20:17:52.334,entrance,[app] beacon seq=20
+2026-05-22T20:17:53.412,entrance,[app] beacon seq=21
+2026-05-22T20:17:54.509,entrance,[app] beacon seq=22
+2026-05-22T20:17:55.602,entrance,[app] beacon seq=23
+2026-05-22T20:17:56.685,entrance,csv,31963,ENTRANCE,DAD5,76E6,TWO-WAY,23,15,16,4,3,75.0,75.0,89,7677,3,MANUAL,3417,-103.0,6.2,4064,0,0
+2026-05-22T20:17:56.685,entrance,[app] beacon seq=24
+2026-05-22T20:17:57.777,entrance,[app] beacon seq=25
+2026-05-22T20:17:58.868,entrance,[app] beacon seq=26
+2026-05-22T20:17:59.144,mobile,csv,32071,MOBILE,76E6,DAD5,TWO-WAY,18,14,16,2,0,87.5,87.5,0,7800,3,MANUAL,3177,-105.0,5.2,3824,0,0
+2026-05-22T20:17:59.144,mobile,[app] tx PROFILE_RESULT seq=6 profile=3 window=10s result=0
+2026-05-22T20:17:59.144,mobile,[test] FAIL profile=3 pdr=0.0 missed=0 rtt=0ms
+2026-05-22T20:17:59.144,mobile,bench_result_fail,role=MOBILE,node=76E6,peer=DAD5,link=WEAK,display=FAIL,test=FAIL,profile=3,active_profile=3,sf=9,power=14,window=10s,remaining=0ms,tx=19,rx=14,miss=0,pdr=0.0,rssi=-105.0,snr=5.2,rtt=0ms,radio=ok
+2026-05-22T20:17:59.144,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:59.144,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:59.144,mobile,[test] result held=FAIL recovery profile=1
+2026-05-22T20:17:59.237,entrance,[app] tx PROFILE_RESULT seq=27 profile=3 window=10s result=0
+2026-05-22T20:17:59.237,entrance,[test] FAIL profile=3 pdr=0.0 missed=0 rtt=89ms
+2026-05-22T20:17:59.237,entrance,bench_result_fail,role=ENTRANCE,node=DAD5,peer=76E6,link=WEAK,display=FAIL,test=FAIL,profile=3,active_profile=3,sf=9,power=14,window=10s,remaining=0ms,tx=27,rx=15,miss=0,pdr=0.0,rssi=-103.0,snr=6.2,rtt=89ms,radio=ok
+2026-05-22T20:17:59.239,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:59.239,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:59.239,entrance,[test] result held=FAIL recovery profile=1
+2026-05-22T20:17:59.859,entrance,[serial] radio on
+2026-05-22T20:17:59.859,entrance,bench,role=ENTRANCE,node=DAD5,peer=76E6,link=WEAK,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=27,rx=15,miss=0,pdr=0.0,rssi=-103.0,snr=6.2,rtt=89ms,radio=ok
+2026-05-22T20:17:59.859,entrance,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:59.859,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.859,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.859,entrance,[serial] profile apply
+2026-05-22T20:17:59.859,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:59.859,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:59.859,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.859,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.859,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.859,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,[serial] radio on
+2026-05-22T20:17:59.871,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=WEAK,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=19,rx=14,miss=0,pdr=0.0,rssi=-105.0,snr=5.2,rtt=0ms,radio=ok
+2026-05-22T20:17:59.871,mobile,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:17:59.871,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,[serial] profile apply
+2026-05-22T20:17:59.871,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:17:59.871,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:17:59.871,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.871,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:17:59.956,entrance,[app] beacon seq=28
+2026-05-22T20:17:59.958,mobile,[app] rx BEACON seq=28 from=DAD5 missed=13 rtt=0ms two_way_age=11915ms rssi=-105.0 snr=5.2
+2026-05-22T20:18:00.062,entrance,[app] rx ACK seq=28 from=76E6 missed=15 rtt=87ms two_way_age=0ms rssi=-103.0 snr=6.5
+2026-05-22T20:18:00.064,mobile,[app] ack seq=28 to=DAD5
+2026-05-22T20:18:00.730,entrance,csv,36964,ENTRANCE,DAD5,76E6,TWO-WAY,28,16,28,15,3,8.3,46.4,87,673,1,FAIL,0,-103.0,6.5,4224,0,0
+2026-05-22T20:18:00.856,mobile,csv,37073,MOBILE,76E6,DAD5,TWO-WAY,20,15,28,13,0,8.3,53.5,0,796,1,FAIL,0,-105.0,5.2,3844,0,0
+2026-05-22T20:18:02.751,mobile,[ui] selected profile=4 NZ915-SF9-P10
+2026-05-22T20:18:02.751,mobile,profile_selected,id=4,name=NZ915-SF9-P10,freq=915.0,bw=500kHz,sf=9,cr=6,power=10dBm,crc=on
+2026-05-22T20:18:02.751,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:02.751,mobile,[serial] start test window=10s
+2026-05-22T20:18:02.855,entrance,[app] rx PROBE seq=7 from=76E6 missed=15 rtt=87ms two_way_age=2794ms rssi=-103.0 snr=6.5
+2026-05-22T20:18:02.857,mobile,[app] tx PROBE seq=7 profile=4 window=10s result=0
+2026-05-22T20:18:02.943,entrance,[app] tx PROFILE_SET seq=29 profile=4 window=10s result=0
+2026-05-22T20:18:02.949,mobile,[app] tx PROFILE_SET seq=8 profile=4 window=10s result=0
+2026-05-22T20:18:02.949,mobile,[test] manual profile=4 window=10s change_in=3000ms
+2026-05-22T20:18:02.949,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=TWO-WAY,display=TEST SET,test=PENDING,profile=4,active_profile=1,sf=9,power=10,window=10s,remaining=0ms,tx=22,rx=15,miss=11,pdr=8.3,rssi=-105.0,snr=5.2,rtt=0ms,radio=ok
+2026-05-22T20:18:05.055,entrance,[app] beacon seq=30
+2026-05-22T20:18:05.057,mobile,[app] rx BEACON seq=30 from=DAD5 missed=14 rtt=0ms two_way_age=5003ms rssi=-104.0 snr=5.5
+2026-05-22T20:18:05.139,entrance,[app] rx ACK seq=30 from=76E6 missed=16 rtt=86ms two_way_age=0ms rssi=-103.0 snr=6.0
+2026-05-22T20:18:05.139,mobile,[app] ack seq=30 to=DAD5
+2026-05-22T20:18:05.727,entrance,csv,41965,ENTRANCE,DAD5,76E6,TWO-WAY,30,18,30,16,4,14.2,46.6,86,581,1,PENDING,0,-103.0,6.0,4224,0,0
+2026-05-22T20:18:05.772,mobile,[radio] profile #4 NZ915-SF9-P10 915.0 MHz BW 500 kHz SF9 CR6 P10 dBm CRC on
+2026-05-22T20:18:05.772,mobile,[profile] active id=4 NZ915-SF9-P10
+2026-05-22T20:18:05.772,mobile,[test] running MANUAL profile=4 window=10s
+2026-05-22T20:18:05.857,entrance,[radio] profile #4 NZ915-SF9-P10 915.0 MHz BW 500 kHz SF9 CR6 P10 dBm CRC on
+2026-05-22T20:18:05.857,entrance,[profile] active id=4 NZ915-SF9-P10
+2026-05-22T20:18:05.857,entrance,[test] running MANUAL profile=4 window=10s
+2026-05-22T20:18:05.861,mobile,csv,42075,MOBILE,76E6,DAD5,TWO-WAY,23,16,30,14,0,14.2,53.3,0,704,4,MANUAL,9916,-104.0,5.5,3824,0,0
+2026-05-22T20:18:06.152,entrance,[app] beacon seq=31
+2026-05-22T20:18:07.250,entrance,[app] beacon seq=32
+2026-05-22T20:18:08.332,entrance,[app] beacon seq=33
+2026-05-22T20:18:09.431,entrance,[app] beacon seq=34
+2026-05-22T20:18:10.522,entrance,[app] beacon seq=35
+2026-05-22T20:18:10.733,entrance,csv,46966,ENTRANCE,DAD5,76E6,TWO-WAY,35,18,30,16,4,14.2,46.6,86,5582,4,MANUAL,5128,-103.0,6.0,3824,0,0
+2026-05-22T20:18:10.858,mobile,csv,47076,MOBILE,76E6,DAD5,TWO-WAY,23,16,30,14,0,14.2,53.3,0,5705,4,MANUAL,4915,-104.0,5.5,3824,0,0
+2026-05-22T20:18:11.610,entrance,[app] beacon seq=36
+2026-05-22T20:18:12.696,entrance,[app] beacon seq=37
+2026-05-22T20:18:13.789,entrance,[app] beacon seq=38
+2026-05-22T20:18:14.881,entrance,[app] beacon seq=39
+2026-05-22T20:18:15.859,mobile,[app] tx PROFILE_RESULT seq=9 profile=4 window=10s result=0
+2026-05-22T20:18:15.859,mobile,[test] FAIL profile=4 pdr=0.0 missed=0 rtt=0ms
+2026-05-22T20:18:15.859,mobile,bench_result_fail,role=MOBILE,node=76E6,peer=DAD5,link=WEAK,display=FAIL,test=FAIL,profile=4,active_profile=4,sf=9,power=10,window=10s,remaining=0ms,tx=24,rx=16,miss=0,pdr=0.0,rssi=-104.0,snr=5.5,rtt=0ms,radio=ok
+2026-05-22T20:18:15.859,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:18:15.886,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:18:15.886,mobile,[test] result held=FAIL recovery profile=1
+2026-05-22T20:18:15.886,mobile,csv,52092,MOBILE,76E6,DAD5,WEAK,24,16,30,14,0,14.2,53.3,0,10721,1,FAIL,0,-104.0,5.5,3824,0,0
+2026-05-22T20:18:15.962,entrance,csv,51968,ENTRANCE,DAD5,76E6,WEAK,39,18,30,16,4,14.2,46.6,86,10584,4,MANUAL,126,-103.0,6.0,4204,0,0
+2026-05-22T20:18:15.962,entrance,[app] tx PROFILE_RESULT seq=40 profile=4 window=10s result=0
+2026-05-22T20:18:15.962,entrance,[test] FAIL profile=4 pdr=0.0 missed=0 rtt=86ms
+2026-05-22T20:18:15.962,entrance,bench_result_fail,role=ENTRANCE,node=DAD5,peer=76E6,link=WEAK,display=FAIL,test=FAIL,profile=4,active_profile=4,sf=9,power=10,window=10s,remaining=0ms,tx=40,rx=18,miss=0,pdr=0.0,rssi=-103.0,snr=6.0,rtt=86ms,radio=ok
+2026-05-22T20:18:15.962,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:18:15.962,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:18:15.962,entrance,[test] result held=FAIL recovery profile=1
+2026-05-22T20:18:16.582,entrance,[app] beacon seq=41
+2026-05-22T20:18:16.582,entrance,[serial] radio on
+2026-05-22T20:18:16.582,entrance,bench,role=ENTRANCE,node=DAD5,peer=76E6,link=WEAK,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=41,rx=18,miss=0,pdr=0.0,rssi=-103.0,snr=6.0,rtt=86ms,radio=ok
+2026-05-22T20:18:16.582,entrance,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:18:16.582,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.582,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.582,entrance,[app] rx ACK seq=41 from=76E6 missed=26 rtt=197ms two_way_age=0ms rssi=-105.0 snr=5.2
+2026-05-22T20:18:16.582,entrance,[serial] profile apply
+2026-05-22T20:18:16.582,entrance,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:18:16.582,entrance,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:18:16.582,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.582,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.582,entrance,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.582,entrance,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,[serial] radio on
+2026-05-22T20:18:16.595,mobile,bench,role=MOBILE,node=76E6,peer=DAD5,link=WEAK,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,power=20,window=10s,remaining=0ms,tx=24,rx=16,miss=0,pdr=0.0,rssi=-104.0,snr=5.5,rtt=0ms,radio=ok
+2026-05-22T20:18:16.595,mobile,[app] rx BEACON seq=41 from=DAD5 missed=24 rtt=0ms two_way_age=10941ms rssi=-106.0 snr=4.0
+2026-05-22T20:18:16.595,mobile,[app] ack seq=41 to=DAD5
+2026-05-22T20:18:16.595,mobile,[ui] selected profile=1 NZ915-SF9-P20
+2026-05-22T20:18:16.595,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,[serial] profile apply
+2026-05-22T20:18:16.595,mobile,[radio] profile #1 NZ915-SF9-P20 915.0 MHz BW 500 kHz SF9 CR6 P20 dBm CRC on
+2026-05-22T20:18:16.595,mobile,[profile] active id=1 NZ915-SF9-P20
+2026-05-22T20:18:16.595,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,profile_selected,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on
+2026-05-22T20:18:16.595,mobile,profile_active,id=1,name=NZ915-SF9-P20,freq=915.0,bw=500kHz,sf=9,cr=6,power=20dBm,crc=on

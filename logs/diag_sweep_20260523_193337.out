@@ -1,0 +1,476 @@
+opened entrance=COM6 mobile=COM7 baud=115200
+csv log: logs\bench_sweep_20260523_193338.csv
+raw log: logs\bench_sweep_20260523_193338.log
+
+--- Force active recovery profile 1 ---
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=NO SIGNAL,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=NO SIGNAL,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=0,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 1, run 1/1, 10s ===
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=1 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=2,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] running MANUAL profile=1 window=10s
+mobile: [test] FAIL profile=1 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=3,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=6,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=3,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 2, run 1/1, 10s ===
+mobile: profile_selected,id=2,name=NZ915-SF9-D-3,freq=915.0,bw=500kHz,sf=9,cr=6,drive=-3dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=2 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=2,active_profile=1,sf=9,drive=-3,window=10s,remaining
+mobile: =0ms,tx=5,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=2 NZ915-SF9-D-3
+mobile: [test] running MANUAL profile=2 window=10s
+mobile: [test] FAIL profile=2 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=2,active_profile=2,sf=9,drive=-3,window=10s,remaining=0ms,tx=6,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=11,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=6,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 3, run 1/1, 10s ===
+mobile: profile_selected,id=3,name=NZ915-SF9-D-6,freq=915.0,bw=500kHz,sf=9,cr=6,drive=-6dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=3 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=3,active_profile=1,sf=9,drive=-6,window=10s,remaining=0ms,tx=8,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=3 NZ915-SF9-D-6
+mobile: [test] running MANUAL profile=3 window=10s
+mobile: [test] FAIL profile=3 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=3,active_profile=3,sf=9,drive=-6,window=10s,remaining=0ms,tx=9,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=17,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=9,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 4, run 1/1, 10s ===
+mobile: profile_selected,id=4,name=NZ915-SF9-D-10,freq=915.0,bw=500kHz,sf=9,cr=6,drive=-10dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=4 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=4,active_profile=1,sf=9,drive=-10,window=10s,remaining=0ms,tx=11,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=4 NZ915-SF9-D-10
+mobile: [test] running MANUAL profile=4 window=10s
+mobile: [test] FAIL profile=4 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=4,active_profile=4,sf=9,drive=-10,window=10s,remaining=0ms,tx=12,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=22,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=12,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 5, run 1/1, 10s ===
+mobile: profile_selected,id=5,name=NZ915-SF7-D0,freq=915.0,bw=500kHz,sf=7,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=5 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=5,active_profile=1,sf=7,drive=0,window=10s,remaining=0ms,tx=14,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=5 NZ915-SF7-D0
+mobile: [test] running MANUAL profile=5 window=10s
+mobile: [test] FAIL profile=5 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=5,active_profile=5,sf=7,drive=0,window=10s,remaining=0ms,tx=15,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=27,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=15,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 6, run 1/1, 10s ===
+mobile: profile_selected,id=6,name=NZ915-SF8-D0,freq=915.0,bw=500kHz,sf=8,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=6 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=6,active_profile=1,sf=8,drive=0,window=10s,remaining=0ms,tx=17,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=6 NZ915-SF8-D0
+mobile: [test] running MANUAL profile=6 window=10s
+mobile: [test] FAIL profile=6 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=6,active_profile=6,sf=8,drive=0,window=10s,remaining=0ms,tx=18,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=33,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=18,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 7, run 1/1, 10s ===
+mobile: profile_selected,id=7,name=NZ915-SF10-D0,freq=915.0,bw=500kHz,sf=10,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=7 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=7,active_profile=1,sf=10,drive=0,window=10s,remaining=0ms,tx=20,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=7 NZ915-SF10-D0
+mobile: [test] running MANUAL profile=7 window=10s
+mobile: [test] FAIL profile=7 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=7,active_profile=7,sf=10,drive=0,window=10s,remaining=0ms,tx=21,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=38,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=21,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 8, run 1/1, 10s ===
+mobile: profile_selected,id=8,name=NZ915-SF11-D0,freq=915.0,bw=500kHz,sf=11,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=8 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=8,active_profile=1,sf=11,drive=0,window=10s,remaining=0ms,tx=23,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=8 NZ915-SF11-D0
+mobile: [test] running MANUAL profile=8 window=10s
+mobile: [test] FAIL profile=8 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=8,active_profile=8,sf=11,drive=0,window=10s,remaining=0ms,tx=24,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=44,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=24,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 9, run 1/1, 10s ===
+mobile: profile_selected,id=9,name=NZ915-SF12-D0,freq=915.0,bw=500kHz,sf=12,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=9 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=9,active_profile=1,sf=12,drive=0,window=10s,remaining=0ms,tx=26,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=9 NZ915-SF12-D0
+mobile: [test] running MANUAL profile=9 window=10s
+mobile: [test] FAIL profile=9 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=9,active_profile=9,sf=12,drive=0,window=10s,remaining=0ms,tx=27,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=49,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=27,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 10, run 1/1, 10s ===
+mobile: profile_selected,id=10,name=NZ915-SF7-D-3,freq=915.0,bw=500kHz,sf=7,cr=6,drive=-3dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=10 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=10,active_profile=1,sf=7,drive=-3,window=10s,remaining=0ms,tx=29,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=10 NZ915-SF7-D-3
+mobile: [test] running MANUAL profile=10 window=10s
+mobile: [test] FAIL profile=10 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=10,active_profile=10,sf=7,drive=-3,window=10s,remaining=0ms,tx=30,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=54,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=30,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 11, run 1/1, 10s ===
+mobile: profile_selected,id=11,name=NZ915-SF7-D-6,freq=915.0,bw=500kHz,sf=7,cr=6,drive=-6dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=11 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=11,active_profile=1,sf=7,drive=-6,window=10s,remaining=0ms,tx=32,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=11 NZ915-SF7-D-6
+mobile: [test] running MANUAL profile=11 window=10s
+mobile: [test] FAIL profile=11 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=11,active_profile=11,sf=7,drive=-6,window=10s,remaining=0ms,tx=33,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=60,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=33,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+=== Profile 12, run 1/1, 10s ===
+mobile: profile_selected,id=12,name=NZ915-SF7-D-10,freq=915.0,bw=500kHz,sf=7,cr=6,drive=-10dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] start test window=10s
+mobile: [test] manual profile=12 window=10s change_in=3000ms
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=TEST SET,test=PENDING,profile=12,active_profile=1,sf=7,drive=-10,window=10s,remaining=0ms,tx=35,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=12 NZ915-SF7-D-10
+mobile: [test] running MANUAL profile=12 window=10s
+mobile: [test] FAIL profile=12 pdr=0.0 missed=0 rtt=0ms
+mobile: bench_result_fail,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=12,active_profile=12,sf=7,drive=-10,window=10s,remaining=0ms,tx=36,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: [test] result held=FAIL recovery profile=1
+result: INCOMPLETE mobile=FAIL pdr=0.0 entrance=missing pdr=?
+
+--- Force active recovery profile 1 ---
+entrance: [serial] radio on
+entrance: bench,role=ENTRANCE,node=DAD5,peer=0000,link=BEACON,display=BEACON,test=IDLE,profile=1,active_profile=1,sf=9,drive=0,window=30s,remaining=0ms,tx=65,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: [serial] profile apply
+entrance: [profile] active id=1 NZ915-SF9-D0
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+entrance: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] radio on
+mobile: bench,role=MOBILE,node=76E6,peer=0000,link=NO SIGNAL,display=FAIL,test=FAIL,profile=1,active_profile=1,sf=9,drive=0,window=10s,remaining=0ms,tx=36,rx=0,miss=0,pdr=0.0,rssi=0.0,snr=0.0,rtt=0ms,radio=ok
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: [serial] profile apply
+mobile: [profile] active id=1 NZ915-SF9-D0
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_selected,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+mobile: profile_active,id=1,name=NZ915-SF9-D0,freq=915.0,bw=500kHz,sf=9,cr=6,drive=0dBm,crc=on
+
+SUMMARY
+profile 1: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 2: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 3: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 4: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 5: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 6: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 7: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 8: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 9: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 10: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 11: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+profile 12: 0/1 pass (0 complete), avg_pdr mobile=0.0% entrance=0.0%
+
+sweep complete

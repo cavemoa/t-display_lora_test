@@ -1,0 +1,3 @@
+started_at,profile,run,runs,window_s,overall,connected_result,peer_result,peer_confirmed,connected_pdr,connected_rssi,connected_snr,connected_rx,connected_missed,connected_tx,connected_rtt_ms,connected_node,peer_node
+2026-05-24T20:23:33,9,1,1,10,PASS,PASS,PASS,yes,100.0,-22.0,11.0,22,0,26,0ms,76E6,DAD5
+2026-05-24T20:23:57,10,1,1,10,PASS,PASS,PASS,yes,100.0,-25.0,13.7,35,0,43,0ms,76E6,DAD5

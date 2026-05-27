@@ -92,14 +92,14 @@ bool radioSmokeOk = false;
 
 void drawDisplay();
 bool ensureRadioEnabledForAction();
-void beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive);
+bool beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive);
 void stopActiveTest();
 void toggleRadioFromUi();
 void setScreen(app::UiScreen screen);
 void selectProfile(uint8_t profileId);
 void confirmSelectedProfile();
 void clearPendingProfileResult();
-void startRangeTest(uint16_t seconds);
+bool startRangeTest(uint16_t seconds);
 void cancelRangeTest();
 void continueRangeTestIfReady();
 void toggleWebApFromUi();
@@ -194,13 +194,28 @@ bool ensureRadioEnabledForAction() {
   return radio.metrics().ready;
 }
 
+bool isValidTestWindowSeconds(uint16_t seconds) {
+  return seconds == app::kQuickTestSeconds ||
+         seconds == app::kDefaultTestSeconds ||
+         seconds == app::kConfirmTestSeconds;
+}
+
+bool testControlBusy() {
+  return appState.testRunning() ||
+         pendingResultProfileId != 0 ||
+         appState.pendingProfileId != 0 ||
+         rangeTest.active ||
+         rangeTest.pendingNext;
+}
+
 void toggleRadioFromUi() {
   if (radioUserEnabled) {
     radioUserEnabled = false;
     Serial.println("[ui] radio activity=off");
+    cancelRangeTest();
     clearPendingProfileResult();
     if (appState.testRunning()) {
-      appState.startRecovery(app::kRecoveryProfileId);
+      appState.startRecovery(walkingProfileId);
     }
   } else {
     Serial.println("[ui] radio activity=on");
@@ -666,6 +681,9 @@ String actionResultJson(bool ok, const char *message) {
 
 String handleWebAction(const char *action, int value) {
   if (strcmp(action, "profile") == 0) {
+    if (testControlBusy()) {
+      return actionResultJson(false, "test busy");
+    }
     if (value < 0 || value > 255 || !app::isValidRadioProfileId(static_cast<uint8_t>(value))) {
       return actionResultJson(false, "invalid profile");
     }
@@ -679,14 +697,12 @@ String handleWebAction(const char *action, int value) {
 
   if (strcmp(action, "range-test") == 0) {
     uint16_t seconds = selectedTestSeconds;
-    if (value == app::kQuickTestSeconds ||
-        value == app::kDefaultTestSeconds ||
-        value == app::kConfirmTestSeconds) {
+    if (isValidTestWindowSeconds(static_cast<uint16_t>(value))) {
       seconds = static_cast<uint16_t>(value);
     }
-    startRangeTest(seconds);
+    const bool started = startRangeTest(seconds);
     drawDisplay();
-    return actionResultJson(true, "range started");
+    return actionResultJson(started, started ? "range started" : "range not started");
   }
 
   if (strcmp(action, "stop") == 0) {
@@ -860,7 +876,7 @@ void handleSerialCommand(const char *line) {
     appState.testWindowSeconds = seconds;
     Serial.printf("[serial] start test window=%us\n", seconds);
     cancelRangeTest();
-    beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
+    (void)beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
     printBenchStatus();
     return;
   }
@@ -868,8 +884,11 @@ void handleSerialCommand(const char *line) {
   if (command.startsWith("range")) {
     const uint16_t seconds = parseTestSeconds(command);
     Serial.printf("[serial] start range window=%us\n", seconds);
-    startRangeTest(seconds);
-    printBenchStatus("range_start");
+    if (startRangeTest(seconds)) {
+      printBenchStatus("range_start");
+    } else {
+      printBenchStatus("range_not_started");
+    }
     return;
   }
 
@@ -1127,12 +1146,18 @@ void updateProfileResultExchange() {
   }
 }
 
-void beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive) {
+bool beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive) {
   if (!app::isValidRadioProfileId(profileId)) {
-    return;
+    Serial.printf("[test] invalid profile=%u\n", profileId);
+    return false;
+  }
+  if (!isValidTestWindowSeconds(seconds)) {
+    Serial.printf("[test] invalid window=%us\n", seconds);
+    return false;
   }
   if (!ensureRadioEnabledForAction()) {
-    return;
+    Serial.println("[test] start failed, radio not ready");
+    return false;
   }
 
   clearPendingProfileResult();
@@ -1149,29 +1174,33 @@ void beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive) {
                 profileId,
                 seconds,
                 static_cast<unsigned long>(app::kProfileChangeDelayMs));
+  return true;
 }
 
-void startRangeTest(uint16_t seconds) {
-  if (seconds != app::kQuickTestSeconds &&
-      seconds != app::kDefaultTestSeconds &&
-      seconds != app::kConfirmTestSeconds) {
+bool startRangeTest(uint16_t seconds) {
+  if (!isValidTestWindowSeconds(seconds)) {
     seconds = selectedTestSeconds;
   }
-  if (appState.testRunning()) {
+  if (testControlBusy()) {
     Serial.println("[range] start ignored, test already running");
-    return;
+    return false;
   }
 
-  rangeTest = {};
-  rangeTest.active = true;
-  rangeTest.windowSeconds = seconds;
-  selectedTestSeconds = seconds;
-  appState.testWindowSeconds = seconds;
-  rangeTest.currentProfileId = app::kRangeSweepProfileIds[0];
+  RangeTestState nextRange = {};
+  nextRange.active = true;
+  nextRange.windowSeconds = seconds;
+  nextRange.currentProfileId = app::kRangeSweepProfileIds[0];
   Serial.printf("[range] start window=%us count=%u\n",
                 seconds,
                 static_cast<unsigned>(app::kRangeSweepProfileCount));
-  beginProfileTest(rangeTest.currentProfileId, seconds, false);
+  if (!beginProfileTest(nextRange.currentProfileId, seconds, false)) {
+    return false;
+  }
+
+  rangeTest = nextRange;
+  selectedTestSeconds = seconds;
+  appState.testWindowSeconds = seconds;
+  return true;
 }
 
 void cancelRangeTest() {
@@ -1213,13 +1242,17 @@ void continueRangeTestIfReady() {
                 static_cast<unsigned>(rangeTest.index + 1),
                 static_cast<unsigned>(app::kRangeSweepProfileCount),
                 rangeTest.currentProfileId);
-  beginProfileTest(rangeTest.currentProfileId, rangeTest.windowSeconds, false);
+  if (!beginProfileTest(rangeTest.currentProfileId, rangeTest.windowSeconds, false)) {
+    rangeTest.active = false;
+    rangeTest.done = true;
+    Serial.println("[range] done start_failed");
+  }
 }
 
 void stopOrRecoverTest() {
   if (!appState.testRunning()) {
     cancelRangeTest();
-    beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
+    (void)beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
     return;
   }
 
@@ -1395,10 +1428,8 @@ void handlePacket(const app::Packet &packet) {
   const bool packetControlsTestWindow =
       type == app::PacketType::Probe ||
       type == app::PacketType::ProfileSet;
-  const bool validTestWindow =
-      packet.testWindowSeconds == app::kQuickTestSeconds ||
-      packet.testWindowSeconds == app::kDefaultTestSeconds ||
-      packet.testWindowSeconds == app::kConfirmTestSeconds;
+  const bool validTestWindow = isValidTestWindowSeconds(packet.testWindowSeconds);
+  const bool validControlProfile = app::isValidRadioProfileId(packet.profileId);
   if (packetControlsTestWindow && validTestWindow) {
     appState.testWindowSeconds = packet.testWindowSeconds;
     selectedTestSeconds = packet.testWindowSeconds;
@@ -1429,10 +1460,18 @@ void handlePacket(const app::Packet &packet) {
     sendAck(packet);
   }
   if (type == app::PacketType::Probe && settings.role() == app::Role::Entrance) {
+    if (!validControlProfile || !validTestWindow) {
+      Serial.printf("[test] rejected probe profile=%u window=%us\n", packet.profileId, packet.testWindowSeconds);
+      return;
+    }
     appState.startManualTest(packet.profileId, packet.testWindowSeconds);
     sendControlPacket(app::PacketType::ProfileSet, packet.sourceNode, packet.profileId, packet.testWindowSeconds);
   }
-  if (type == app::PacketType::ProfileSet && app::isValidRadioProfileId(packet.profileId)) {
+  if (type == app::PacketType::ProfileSet) {
+    if (!validControlProfile || !validTestWindow) {
+      Serial.printf("[test] rejected profile_set profile=%u window=%us\n", packet.profileId, packet.testWindowSeconds);
+      return;
+    }
     appState.startManualTest(packet.profileId, packet.testWindowSeconds);
   }
 }
@@ -1526,7 +1565,7 @@ void updateProfileTest() {
         nextProfileId = app::nextLowerSfProfileId(appState.testProfileId);
       }
       if (nextProfileId != appState.testProfileId) {
-        beginProfileTest(nextProfileId, appState.testWindowSeconds, true);
+        (void)beginProfileTest(nextProfileId, appState.testWindowSeconds, true);
         return;
       }
     }

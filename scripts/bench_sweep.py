@@ -13,6 +13,8 @@ import time
 
 import serial
 
+from profile_timing import profile_result_settle_seconds
+
 
 DEFAULT_BAUD = 115200
 DEFAULT_ENTRANCE_PORT = "COM6"
@@ -360,6 +362,7 @@ def main() -> int:
                     writer.writerow(row)
                     csv_file.flush()
 
+                    drain_boards(boards, raw_log, profile_result_settle_seconds(profile_id))
                     force_recovery_profile(boards, DEFAULT_RECOVERY_PROFILE, raw_log)
 
             print_summary(rows)

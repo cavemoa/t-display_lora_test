@@ -13,12 +13,12 @@ import time
 
 import serial
 
+from profile_timing import profile_result_settle_seconds
 
 DEFAULT_PORT = "COM6"
 DEFAULT_BAUD = 115200
 DEFAULT_WINDOW_SECONDS = 30
 DEFAULT_RECOVERY_PROFILE = 1
-POST_RESULT_SETTLE_SECONDS = 4.5
 PEER_RESULT_RE = re.compile(r"\[test\] peer result=(PASS|FAIL) profile=(\d+)")
 INTERESTING_TOKENS = (
     "bench_result",
@@ -163,8 +163,8 @@ def run_profile(
             break
         time.sleep(0.02)
 
-    if local_result and peer_result:
-        drain_lines(ser, raw_log, label, POST_RESULT_SETTLE_SECONDS)
+    if local_result:
+        drain_lines(ser, raw_log, label, profile_result_settle_seconds(profile_id))
 
     local_status = local_result.get("test", "")
     peer_confirmed = "yes" if peer_result else "no"

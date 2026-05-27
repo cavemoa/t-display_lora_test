@@ -29,6 +29,7 @@ Build a two-device cave LoRa field-test firmware for LilyGO T-Display S3 Pro LR1
 - Profile tests should default to 30 seconds, with quick 10-second and confirm 60-second modes.
 - Packets should reserve minimal future multi-hop fields now, while v1 behavior remains strictly two-node.
 - Entrance behavior should be hybrid: continuous low-rate beacons for walking awareness, plus requested 10/30/60-second test windows for measurements.
+- Default walking profile is `SF9`, `20 dBm`, `62.5 kHz`, with 500 kHz removed from the active profile set and 125 kHz kept only for comparison.
 
 ## Board Details From LilyGO MVSRLora Examples
 
@@ -216,7 +217,7 @@ Build a two-device cave LoRa field-test firmware for LilyGO T-Display S3 Pro LR1
    - Both nodes switch to the selected profile.
    - Mobile requests a fixed test window from the entrance.
    - Entrance keeps low-rate beacons outside active test windows.
-   - Entrance sends denser one-second measurement beacons during active test windows.
+   - Entrance sends denser profile-aware measurement beacons during active test windows.
    - Use balanced 30-second windows by default, quick 10-second windows for fast scans, and confirm 60-second windows for marginal links.
    - Both boards show `TEST SET`, `TEST RUN`, and held `PASS`/`FAIL` states clearly.
    - Pass/fail is based on the requested test window PDR, not the rolling walking-status PDR.
@@ -237,6 +238,9 @@ Build a two-device cave LoRa field-test firmware for LilyGO T-Display S3 Pro LR1
    - If power cannot go lower, step to a lower spreading factor where appropriate.
    - If the link fails, back off to the last known-good profile.
    - Record the minimum passing profile for the current location.
+   - Add a web/serial range-test mode that sweeps 62.5 kHz profiles from lowest-margin settings toward higher-margin settings.
+   - Stop the range test at the first passing profile and report that profile as the lowest stable profile.
+   - Use profile-aware packet spacing so high-SF narrow-band tests do not transmit faster than their airtime permits.
 
 26. [x] Add profile test safeguards.
    - Keep a recovery profile that both nodes return to after timeout.
@@ -320,7 +324,8 @@ Build a two-device cave LoRa field-test firmware for LilyGO T-Display S3 Pro LR1
      - JSON endpoints are available at `/api/status`, `/api/test`, and `/api/results`.
      - `/api/results` returns the RAM-only recent result history, including local pass/fail, peer pass/fail when known, profile, PDR, RSSI, SNR, missed packets, and RTT.
      - The `results` serial command prints the same result history JSON for bench debugging.
-     - Dashboard control remains read-only for now so LoRa remains the test/control truth path.
+     - Dashboard controls now support selecting/applying the default walking profile, starting a range test, and stopping/recovering an active test.
+     - JSON/control endpoints now include `/api/profile`, `/api/range-test`, and `/api/stop`.
    - Add host-side bench sweep automation in `scripts/bench_sweep.py`:
      - Drives the mobile board over USB serial.
      - Sweeps profile ranges such as `2-4` or explicit lists such as `2,3,4,10`.
@@ -415,11 +420,12 @@ Build a two-device cave LoRa field-test firmware for LilyGO T-Display S3 Pro LR1
    - Both recover after timeout.
    - Failed profiles do not strand the test.
 
-45. [ ] Milestone E: adaptive search works.
+45. [x] Milestone E: adaptive search works.
    - Finds a known-good profile.
    - Steps toward lower power.
    - Backs off after failure.
    - Reports the minimum passing profile clearly.
+   - 2026-05-27: serial-triggered `range 10` from the mobile board swept profile 12, then 11, then 10 after recovery-settle delays. Profiles 12 and 11 failed, profile 10 passed on both boards, and both boards recovered to profile 1.
 
 46. [ ] Milestone F: field-ready build.
    - Large readable UI.

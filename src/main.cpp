@@ -40,6 +40,20 @@ uint16_t pendingResultValue = 0;
 uint8_t pendingResultSendsRemaining = 0;
 uint32_t nextResultSendMs = 0;
 uint32_t resultExchangeEndsMs = 0;
+uint8_t walkingProfileId = app::kDefaultProfileId;
+
+struct RangeTestState {
+  bool active = false;
+  bool done = false;
+  bool pendingNext = false;
+  uint8_t index = 0;
+  uint8_t currentProfileId = 0;
+  uint8_t bestProfileId = 0;
+  uint16_t windowSeconds = app::kDefaultTestSeconds;
+  uint32_t nextStepDueMs = 0;
+};
+
+RangeTestState rangeTest;
 
 struct TestResultEntry {
   uint32_t id = 0;
@@ -85,10 +99,14 @@ void setScreen(app::UiScreen screen);
 void selectProfile(uint8_t profileId);
 void confirmSelectedProfile();
 void clearPendingProfileResult();
+void startRangeTest(uint16_t seconds);
+void cancelRangeTest();
+void continueRangeTestIfReady();
 void toggleWebApFromUi();
 String buildWebStatusJson();
 String buildWebTestJson();
 String buildWebResultsJson();
+String handleWebAction(const char *action, int value);
 const char *webApSsid();
 void printWebStatus();
 void recordLocalTestResult(bool passed);
@@ -212,7 +230,8 @@ void toggleWebApFromUi() {
                               app::kWifiApPassword,
                               buildWebStatusJson,
                               buildWebTestJson,
-                              buildWebResultsJson);
+                              buildWebResultsJson,
+                              handleWebAction);
     Serial.printf("[wifi] ap %s ssid=%s ip=%s\n", ok ? "on" : "failed", web.ssid(), web.ipText());
     if (settings.hapticEnabled()) {
       haptic.buzz(ok ? 120 : 240, ok ? 90 : 260);
@@ -263,7 +282,7 @@ void printBootInfo(bool displayReady, bool radioReady, bool powerReady, bool set
                 app::kRadioAutoStart ? "on" : "off",
                 app::kRadioRxEnabled ? "on" : "off",
                 app::kRadioUiStartAllowed ? "on" : "off");
-  Serial.printf("profile=%s,%.1fMHz,bw=%ukHz,sf=%u,cr=%u,tx_power=%ddBm,crc=%s\n",
+  Serial.printf("profile=%s,%.1fMHz,bw=%.1fkHz,sf=%u,cr=%u,tx_power=%ddBm,crc=%s\n",
                 profile.name,
                 app::profileFrequencyMhz(profile),
                 profile.bandwidthKhz,
@@ -374,6 +393,24 @@ void appendJsonBool(String &json, const char *key, bool value) {
   json += value ? "true" : "false";
 }
 
+void appendProfileJson(String &json, const app::RadioProfile &profile) {
+  json += '{';
+  appendJsonNumber(json, "id", profile.profileId);
+  json += ',';
+  appendJsonString(json, "name", profile.name);
+  json += ',';
+  appendJsonFloat(json, "bandwidth", profile.bandwidthKhz);
+  json += ',';
+  appendJsonNumber(json, "sf", profile.spreadingFactor);
+  json += ',';
+  appendJsonNumber(json, "tx_power", profile.txPowerDbm);
+  json += ',';
+  appendJsonNumber(json, "airtime_ms", app::profileAirtimeMs(profile));
+  json += ',';
+  appendJsonNumber(json, "interval_ms", app::profilePacketIntervalMs(profile));
+  json += '}';
+}
+
 bool mergePeerResultIntoHistory(uint8_t profileId, uint16_t windowSeconds, bool passed) {
   const uint32_t now = millis();
   for (uint8_t i = 0; i < resultHistoryStored; ++i) {
@@ -464,7 +501,7 @@ String buildWebStatusJson() {
   snprintf(peerText, sizeof(peerText), "%04X", appState.peerNodeId);
 
   String json;
-  json.reserve(768);
+  json.reserve(2600);
   json += '{';
   appendJsonString(json, "role", settings.roleName());
   json += ',';
@@ -482,9 +519,15 @@ String buildWebStatusJson() {
   json += ',';
   appendJsonString(json, "profile_name", profile.name);
   json += ',';
+  appendJsonNumber(json, "walking_profile_id", walkingProfileId);
+  json += ',';
+  appendJsonFloat(json, "bandwidth", profile.bandwidthKhz);
+  json += ',';
   appendJsonNumber(json, "sf", profile.spreadingFactor);
   json += ',';
   appendJsonNumber(json, "tx_power", profile.txPowerDbm);
+  json += ',';
+  appendJsonNumber(json, "packet_interval_ms", app::profilePacketIntervalMs(profile));
   json += ',';
   appendJsonNumber(json, "window_s", selectedTestSeconds);
   json += ',';
@@ -515,6 +558,30 @@ String buildWebStatusJson() {
   appendJsonString(json, "ip", web.ipText());
   json += ',';
   appendJsonNumber(json, "clients", web.clientCount());
+  json += ',';
+  appendJsonBool(json, "range_active", rangeTest.active);
+  json += ',';
+  appendJsonBool(json, "range_done", rangeTest.done);
+  json += ',';
+  appendJsonNumber(json, "range_index", rangeTest.index + (rangeTest.active ? 1 : 0));
+  json += ',';
+  appendJsonNumber(json, "range_count", app::kRangeSweepProfileCount);
+  json += ',';
+  appendJsonNumber(json, "range_current_profile_id", rangeTest.currentProfileId);
+  json += ',';
+  appendJsonNumber(json, "range_best_profile_id", rangeTest.bestProfileId);
+  json += ',';
+  appendJsonString(json, "range_best_profile_name",
+                   rangeTest.bestProfileId == 0 ? "--" : app::radioProfileById(rangeTest.bestProfileId).name);
+  json += ',';
+  json += "\"profiles\":[";
+  for (size_t i = 0; i < app::kRadioProfileCount; ++i) {
+    if (i > 0) {
+      json += ',';
+    }
+    appendProfileJson(json, app::kRadioProfiles[i]);
+  }
+  json += ']';
   json += '}';
   return json;
 }
@@ -533,6 +600,8 @@ void appendResultEntryJson(String &json, const TestResultEntry &entry) {
   appendJsonNumber(json, "profile_id", entry.profileId);
   json += ',';
   appendJsonString(json, "profile_name", profile.name);
+  json += ',';
+  appendJsonFloat(json, "bandwidth", profile.bandwidthKhz);
   json += ',';
   appendJsonNumber(json, "sf", profile.spreadingFactor);
   json += ',';
@@ -584,6 +653,55 @@ String buildWebResultsJson() {
   return json;
 }
 
+String actionResultJson(bool ok, const char *message) {
+  String json;
+  json.reserve(128);
+  json += '{';
+  appendJsonBool(json, "ok", ok);
+  json += ',';
+  appendJsonString(json, "message", message);
+  json += '}';
+  return json;
+}
+
+String handleWebAction(const char *action, int value) {
+  if (strcmp(action, "profile") == 0) {
+    if (value < 0 || value > 255 || !app::isValidRadioProfileId(static_cast<uint8_t>(value))) {
+      return actionResultJson(false, "invalid profile");
+    }
+    selectProfile(static_cast<uint8_t>(value));
+    if (radio.metrics().ready) {
+      confirmSelectedProfile();
+    }
+    drawDisplay();
+    return actionResultJson(true, "profile selected");
+  }
+
+  if (strcmp(action, "range-test") == 0) {
+    uint16_t seconds = selectedTestSeconds;
+    if (value == app::kQuickTestSeconds ||
+        value == app::kDefaultTestSeconds ||
+        value == app::kConfirmTestSeconds) {
+      seconds = static_cast<uint16_t>(value);
+    }
+    startRangeTest(seconds);
+    drawDisplay();
+    return actionResultJson(true, "range started");
+  }
+
+  if (strcmp(action, "stop") == 0) {
+    if (appState.testRunning()) {
+      stopActiveTest();
+    } else {
+      cancelRangeTest();
+    }
+    drawDisplay();
+    return actionResultJson(true, "stopped");
+  }
+
+  return actionResultJson(false, "unknown action");
+}
+
 void printBenchStatus(const char *prefix = "bench") {
   const app::RadioMetrics &metrics = radio.metrics();
   const bool showTestMetrics = appState.testRunning() || appState.testResultVisible();
@@ -591,7 +709,7 @@ void printBenchStatus(const char *prefix = "bench") {
   const uint32_t missedPackets = showTestMetrics ? appState.currentTestMissedPackets() : appState.missedPackets;
   const app::RadioProfile &selected = settings.profile();
   const app::RadioProfile &active = radio.activeProfile();
-  Serial.printf("%s,role=%s,node=%04X,peer=%04X,link=%s,display=%s,test=%s,profile=%u,active_profile=%u,sf=%u,tx_power=%d,window=%us,remaining=%lums,tx=%lu,rx=%lu,miss=%lu,pdr=%.1f,rssi=%.1f,snr=%.1f,rtt=%lums,radio=%s\n",
+  Serial.printf("%s,role=%s,node=%04X,peer=%04X,link=%s,display=%s,test=%s,profile=%u,active_profile=%u,bw=%.1f,sf=%u,tx_power=%d,window=%us,remaining=%lums,tx=%lu,rx=%lu,miss=%lu,pdr=%.1f,rssi=%.1f,snr=%.1f,rtt=%lums,radio=%s,range=%s,best=%u\n",
                 prefix,
                 settings.roleName(),
                 app::localNodeId(),
@@ -601,6 +719,7 @@ void printBenchStatus(const char *prefix = "bench") {
                 appState.testStateName(),
                 selected.profileId,
                 active.profileId,
+                active.bandwidthKhz,
                 selected.spreadingFactor,
                 selected.txPowerDbm,
                 selectedTestSeconds,
@@ -612,11 +731,13 @@ void printBenchStatus(const char *prefix = "bench") {
                 metrics.lastRssiDbm10 / 10.0F,
                 metrics.lastSnrDb10 / 10.0F,
                 static_cast<unsigned long>(appState.lastRoundTripMs),
-                radio.metrics().ready ? "ok" : "off");
+                radio.metrics().ready ? "ok" : "off",
+                rangeTest.active ? "active" : (rangeTest.done ? "done" : "idle"),
+                rangeTest.bestProfileId);
 }
 
 void printProfile(const app::RadioProfile &profile, const char *prefix = "profile") {
-  Serial.printf("%s,id=%u,name=%s,freq=%.1f,bw=%ukHz,sf=%u,cr=%u,tx_power=%ddBm,crc=%s\n",
+  Serial.printf("%s,id=%u,name=%s,freq=%.1f,bw=%.1fkHz,sf=%u,cr=%u,tx_power=%ddBm,airtime_ms=%lu,interval_ms=%lu,crc=%s\n",
                 prefix,
                 profile.profileId,
                 profile.name,
@@ -625,6 +746,8 @@ void printProfile(const app::RadioProfile &profile, const char *prefix = "profil
                 profile.spreadingFactor,
                 profile.codingRate,
                 profile.txPowerDbm,
+                static_cast<unsigned long>(app::profileAirtimeMs(profile)),
+                static_cast<unsigned long>(app::profilePacketIntervalMs(profile)),
                 profile.crcEnabled ? "on" : "off");
 }
 
@@ -672,7 +795,7 @@ void handleSerialCommand(const char *line) {
   }
 
   if (command == "help" || command == "?") {
-    Serial.println("commands: help, status, results, profiles, profile, profile <id>, profile apply, profile next, profile prev, test [10|30|60], start [10|30|60], stop, radio on, radio off, wifi on, wifi off, wifi status, screen main|test|wap|debug");
+    Serial.println("commands: help, status, results, profiles, profile, profile <id>, profile apply, profile next, profile prev, test [10|30|60], range [10|30|60], stop, radio on, radio off, wifi on, wifi off, wifi status, screen main|test|wap|debug");
     return;
   }
 
@@ -736,8 +859,17 @@ void handleSerialCommand(const char *line) {
     selectedTestSeconds = seconds;
     appState.testWindowSeconds = seconds;
     Serial.printf("[serial] start test window=%us\n", seconds);
+    cancelRangeTest();
     beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
     printBenchStatus();
+    return;
+  }
+
+  if (command.startsWith("range")) {
+    const uint16_t seconds = parseTestSeconds(command);
+    Serial.printf("[serial] start range window=%us\n", seconds);
+    startRangeTest(seconds);
+    printBenchStatus("range_start");
     return;
   }
 
@@ -805,7 +937,7 @@ void handleSerialCommand(const char *line) {
   }
 
   Serial.printf("[serial] unknown command: %s\n", line);
-  Serial.println("commands: help, status, results, profiles, profile <id>, profile apply, test [10|30|60], stop, radio on, radio off, wifi on, wifi off");
+  Serial.println("commands: help, status, results, profiles, profile <id>, profile apply, test [10|30|60], range [10|30|60], stop, radio on, radio off, wifi on, wifi off");
 }
 
 void updateSerialCommands() {
@@ -960,12 +1092,14 @@ void clearPendingProfileResult() {
 void scheduleProfileResultExchange(bool passed) {
   const uint32_t now = millis();
   const uint32_t firstSlotDelayMs = settings.role() == app::Role::Mobile ? 120UL : 520UL;
+  const uint32_t repeatMs = app::profilePacketIntervalMs(app::radioProfileById(appState.testProfileId));
   pendingResultProfileId = appState.testProfileId;
   pendingResultWindowSeconds = appState.testWindowSeconds;
   pendingResultValue = passed ? 1 : 0;
   pendingResultSendsRemaining = app::kProfileResultRepeatCount;
   nextResultSendMs = now + firstSlotDelayMs;
-  resultExchangeEndsMs = now + app::kProfileResultExchangeMs;
+  const uint32_t exchangeMs = firstSlotDelayMs + (repeatMs * app::kProfileResultRepeatCount) + 500UL;
+  resultExchangeEndsMs = now + (exchangeMs > app::kProfileResultExchangeMs ? exchangeMs : app::kProfileResultExchangeMs);
 }
 
 void updateProfileResultExchange() {
@@ -982,13 +1116,14 @@ void updateProfileResultExchange() {
                       pendingResultWindowSeconds,
                       pendingResultValue);
     --pendingResultSendsRemaining;
-    nextResultSendMs = now + app::kProfileResultRepeatMs;
+    const uint32_t repeatMs = app::profilePacketIntervalMs(app::radioProfileById(pendingResultProfileId));
+    nextResultSendMs = now + (repeatMs > app::kProfileResultRepeatMs ? repeatMs : app::kProfileResultRepeatMs);
   }
 
   if (pendingResultSendsRemaining == 0 &&
       static_cast<int32_t>(now - resultExchangeEndsMs) >= 0) {
     clearPendingProfileResult();
-    appState.requestProfileRecovery(app::kRecoveryProfileId);
+    appState.requestProfileRecovery(walkingProfileId);
   }
 }
 
@@ -1016,26 +1151,95 @@ void beginProfileTest(uint8_t profileId, uint16_t seconds, bool adaptive) {
                 static_cast<unsigned long>(app::kProfileChangeDelayMs));
 }
 
+void startRangeTest(uint16_t seconds) {
+  if (seconds != app::kQuickTestSeconds &&
+      seconds != app::kDefaultTestSeconds &&
+      seconds != app::kConfirmTestSeconds) {
+    seconds = selectedTestSeconds;
+  }
+  if (appState.testRunning()) {
+    Serial.println("[range] start ignored, test already running");
+    return;
+  }
+
+  rangeTest = {};
+  rangeTest.active = true;
+  rangeTest.windowSeconds = seconds;
+  selectedTestSeconds = seconds;
+  appState.testWindowSeconds = seconds;
+  rangeTest.currentProfileId = app::kRangeSweepProfileIds[0];
+  Serial.printf("[range] start window=%us count=%u\n",
+                seconds,
+                static_cast<unsigned>(app::kRangeSweepProfileCount));
+  beginProfileTest(rangeTest.currentProfileId, seconds, false);
+}
+
+void cancelRangeTest() {
+  if (rangeTest.active || rangeTest.pendingNext) {
+    Serial.println("[range] cancelled");
+  }
+  rangeTest.active = false;
+  rangeTest.pendingNext = false;
+}
+
+void continueRangeTestIfReady() {
+  if (!rangeTest.pendingNext ||
+      pendingResultProfileId != 0 ||
+      appState.pendingProfileId != 0 ||
+      appState.testRunning()) {
+    return;
+  }
+  if (rangeTest.nextStepDueMs != 0 &&
+      static_cast<int32_t>(millis() - rangeTest.nextStepDueMs) < 0) {
+    return;
+  }
+
+  rangeTest.pendingNext = false;
+  rangeTest.nextStepDueMs = 0;
+  if (!rangeTest.active) {
+    return;
+  }
+
+  ++rangeTest.index;
+  if (rangeTest.index >= app::kRangeSweepProfileCount) {
+    rangeTest.active = false;
+    rangeTest.done = true;
+    Serial.println("[range] done no_stable_profile");
+    return;
+  }
+
+  rangeTest.currentProfileId = app::kRangeSweepProfileIds[rangeTest.index];
+  Serial.printf("[range] next index=%u/%u profile=%u\n",
+                static_cast<unsigned>(rangeTest.index + 1),
+                static_cast<unsigned>(app::kRangeSweepProfileCount),
+                rangeTest.currentProfileId);
+  beginProfileTest(rangeTest.currentProfileId, rangeTest.windowSeconds, false);
+}
+
 void stopOrRecoverTest() {
   if (!appState.testRunning()) {
+    cancelRangeTest();
     beginProfileTest(settings.profileId(), selectedTestSeconds, settings.autoTestEnabled());
     return;
   }
 
+  cancelRangeTest();
   clearPendingProfileResult();
-  appState.startRecovery(app::kRecoveryProfileId);
-  Serial.printf("[test] stop requested, recovering profile=%u\n", app::kRecoveryProfileId);
+  appState.startRecovery(walkingProfileId);
+  Serial.printf("[test] stop requested, recovering profile=%u\n", walkingProfileId);
 }
 
 void stopActiveTest() {
   if (!appState.testRunning()) {
     Serial.println("[test] stop ignored, no active test");
+    cancelRangeTest();
     return;
   }
 
+  cancelRangeTest();
   clearPendingProfileResult();
-  appState.startRecovery(app::kRecoveryProfileId);
-  Serial.printf("[test] stop requested, recovering profile=%u\n", app::kRecoveryProfileId);
+  appState.startRecovery(walkingProfileId);
+  Serial.printf("[test] stop requested, recovering profile=%u\n", walkingProfileId);
 }
 
 void selectProfile(uint8_t profileId) {
@@ -1044,6 +1248,7 @@ void selectProfile(uint8_t profileId) {
   }
 
   settings.setProfileId(profileId, true);
+  walkingProfileId = profileId;
   appState.testProfileId = profileId;
   const app::RadioProfile &profile = app::radioProfileById(profileId);
   Serial.printf("[ui] selected profile=%u %s\n", profile.profileId, profile.name);
@@ -1152,7 +1357,9 @@ void sendBeaconIfDue() {
     appState.noteTransmit(beacon.sequence);
     Serial.printf("[app] beacon seq=%lu\n", static_cast<unsigned long>(beacon.sequence));
   }
-  nextBeaconMs = millis() + (appState.testRunning() ? app::kTestPacketIntervalMs : app::kBeaconIntervalMs);
+  nextBeaconMs = millis() + (appState.testRunning()
+                                 ? app::profilePacketIntervalMs(radio.activeProfile())
+                                 : app::kBeaconIntervalMs);
 }
 
 void sendAck(const app::Packet &packet) {
@@ -1300,7 +1507,20 @@ void updateProfileTest() {
                   static_cast<unsigned long>(appState.lastRoundTripMs));
     printBenchStatus(passed ? "bench_result_pass" : "bench_result_fail");
 
-    if (appState.testState == app::TestState::Passed && appState.adaptiveEnabled) {
+    if (rangeTest.active) {
+      if (passed) {
+        rangeTest.bestProfileId = appState.testProfileId;
+        rangeTest.active = false;
+        rangeTest.done = true;
+        rangeTest.pendingNext = false;
+        Serial.printf("[range] done best_profile=%u %s\n",
+                      rangeTest.bestProfileId,
+                      app::radioProfileById(rangeTest.bestProfileId).name);
+      } else {
+        rangeTest.pendingNext = true;
+        Serial.printf("[range] failed profile=%u, will try next\n", appState.testProfileId);
+      }
+    } else if (appState.testState == app::TestState::Passed && appState.adaptiveEnabled) {
       uint8_t nextProfileId = app::nextLowerPowerProfileId(appState.testProfileId);
       if (nextProfileId == appState.testProfileId) {
         nextProfileId = app::nextLowerSfProfileId(appState.testProfileId);
@@ -1323,6 +1543,10 @@ void updateProfileTest() {
     appState.recoveryDueMs = 0;
     appState.testState = app::TestState::Idle;
     Serial.printf("[test] recovery profile=%u\n", settings.profileId());
+    if (rangeTest.pendingNext) {
+      rangeTest.nextStepDueMs = millis() + 5000UL;
+    }
+    continueRangeTestIfReady();
   }
 
   if (appState.testResultVisible() &&
@@ -1334,13 +1558,19 @@ void updateProfileTest() {
     Serial.printf("[test] result held=%s recovery profile=%u\n",
                   appState.testStateName(),
                   settings.profileId());
+    if (rangeTest.pendingNext) {
+      rangeTest.nextStepDueMs = millis() + 5000UL;
+    }
+    continueRangeTestIfReady();
   }
 
   if (appState.testRunning() &&
       appState.recoveryDueMs != 0 &&
       static_cast<int32_t>(millis() - appState.recoveryDueMs) >= 0) {
-    appState.startRecovery(app::kRecoveryProfileId);
+    appState.startRecovery(walkingProfileId);
   }
+
+  continueRangeTestIfReady();
 }
 
 #if APP_SMOKE_TEST
@@ -1546,7 +1776,7 @@ void runRadioSmokeSetup(bool displayReady) {
 
   Serial.println();
   Serial.println("T-Display S3 Pro LR1121 radio smoke test");
-  Serial.printf("node=%04X profile=%u %.1fMHz BW%uk SF%u CR%u %ddBm CRC=%s\n",
+  Serial.printf("node=%04X profile=%u %.1fMHz BW%.1fk SF%u CR%u %ddBm CRC=%s\n",
                 app::localNodeId(),
                 profile.profileId,
                 app::profileFrequencyMhz(profile),
@@ -1611,6 +1841,7 @@ void setup() {
   const bool powerReady = power.begin();
   Serial.println("[boot] settings begin");
   const bool settingsReady = settings.begin();
+  walkingProfileId = settings.profileId();
   Serial.println("[boot] wifi off");
   web.stop();
   Serial.println("[boot] display begin");

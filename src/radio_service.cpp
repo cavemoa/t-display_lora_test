@@ -190,7 +190,7 @@ bool RadioService::configure(const RadioProfile &profile) {
     return false;
   }
 
-  Serial.printf("[radio] profile #%u %s %.1f MHz BW %u kHz SF%u CR%u tx %d dBm PA %s RX %s CRC %s\n",
+  Serial.printf("[radio] profile #%u %s %.1f MHz BW %.1f kHz SF%u CR%u tx %d dBm PA %s RX %s CRC %s\n",
                 profile.profileId,
                 profile.name,
                 profileFrequencyMhz(profile),

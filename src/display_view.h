@@ -71,7 +71,7 @@ struct DisplayStatus {
   uint16_t systemVoltageMv;
   uint8_t profileId;
   uint16_t profileFrequencyMhz10;
-  uint16_t profileBandwidthKhz;
+  float profileBandwidthKhz;
   uint8_t profileSpreadingFactor;
   int8_t profileTxPowerDbm;
   uint32_t missedPackets;

@@ -84,7 +84,7 @@ constexpr uint8_t kRadioCsPin = 7;
 constexpr uint8_t kRadioRstPin = 10;
 
 constexpr float kRadioFrequencyMhz = 915.0F;
-constexpr float kRadioBandwidthKhz = 500.0F;
+constexpr float kRadioBandwidthKhz = 62.5F;
 constexpr uint8_t kRadioSpreadingFactor = 9;
 constexpr uint8_t kRadioCodingRate = 6;
 constexpr uint8_t kRadioSyncWord = 0xAB;

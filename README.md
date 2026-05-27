@@ -13,6 +13,9 @@ The current target region is NZ/AU 915 MHz. The attached HPD16E module diagram s
 - Touch navigation, haptic feedback, visual feedback, and physical IO12/IO16 page navigation are working.
 - The wireless access point is off by default and can be enabled from the `WAP` screen or serial.
 - The mobile board can start 10, 30, or 60 second profile tests.
+- The default walking profile is now `SF9`, `20 dBm`, `62.5 kHz`.
+- Test packet cadence is profile-aware so narrow-band/high-SF profiles are not over-driven by a fixed one-second interval.
+- The web dashboard can select the active/default walking profile and start a range test.
 - The entrance board shows test-in-progress state even when the mobile board starts the test.
 - Serial commands can select profiles, start tests, stop tests, force profile recovery, and run automated bench sweeps.
 - Bench sweep logs are written to `logs/` as a combined CSV plus raw serial log.
@@ -109,7 +112,7 @@ sequenceDiagram
     M->>E: PROFILE_SET(profile, window)
     E->>M: PROFILE_SET(profile, window)
     Note over M,E: Both wait 3 seconds, then retune LR1121
-    E-->>M: 1-second measurement beacons
+    E-->>M: Profile-aware measurement beacons
     M-->>E: ACKs and metrics
     M->>E: Repeated PROFILE_RESULT(pass/fail)
     E->>M: Repeated PROFILE_RESULT(pass/fail)
@@ -118,24 +121,26 @@ sequenceDiagram
 
 ## Radio Profiles
 
-All current profiles use 915.0 MHz, 500 kHz bandwidth, coding rate 6, CRC on, preamble length 16, sync word `0xAB`, TCXO voltage 3.0 V, DIO5/DIO6 RF-switch control, forced LR1121 high-power Sub-GHz PA mode, and boosted RX gain. Firmware currently caps configured LR1121 TX power at 20 dBm.
+All current profiles use 915.0 MHz, coding rate 6, CRC on, preamble length 16, sync word `0xAB`, TCXO voltage 3.0 V, DIO5/DIO6 RF-switch control, forced LR1121 high-power Sub-GHz PA mode, and boosted RX gain. Firmware currently caps configured LR1121 TX power at 20 dBm.
 
-| ID | Name | SF | TX Power | Purpose |
-|---:|---|---:|---:|---|
-| 1 | `NZ915-SF9-P20` | SF9 | 20 dBm | Default and recovery profile |
-| 2 | `NZ915-SF9-P17` | SF9 | 17 dBm | SF9 lower-power test |
-| 3 | `NZ915-SF9-P14` | SF9 | 14 dBm | SF9 lower-power test |
-| 4 | `NZ915-SF9-P10` | SF9 | 10 dBm | SF9 lowest-power test |
-| 5 | `NZ915-SF7-P20` | SF7 | 20 dBm | Fast/shorter airtime test |
-| 6 | `NZ915-SF8-P20` | SF8 | 20 dBm | Medium-fast test |
-| 7 | `NZ915-SF10-P20` | SF10 | 20 dBm | More robust than SF9 |
-| 8 | `NZ915-SF11-P20` | SF11 | 20 dBm | More robust again |
-| 9 | `NZ915-SF12-P20` | SF12 | 20 dBm | Most robust/slowest |
-| 10 | `NZ915-SF7-P17` | SF7 | 17 dBm | Fast lower-power test |
-| 11 | `NZ915-SF7-P14` | SF7 | 14 dBm | Fast lower-power test |
-| 12 | `NZ915-SF7-P10` | SF7 | 10 dBm | Fast lowest-power test |
+The normal walking/test family is now 62.5 kHz bandwidth. This gives better link budget for cave passage testing than the earlier 500 kHz profiles, while keeping packets small and cadence controlled. Profile 1 is the default walking and recovery profile:
 
-Profiles `1-4` hold SF9 steady and step TX power down. Profiles `5-9` hold 20 dBm steady and sweep spreading factor. Profiles `10-12` explore lower-power SF7 behavior.
+| ID | Name | BW | SF | TX Power | Purpose |
+|---:|---|---:|---:|---:|---|
+| 1 | `NZ915-B62-SF9-P20` | 62.5 kHz | SF9 | 20 dBm | Default walking/recovery baseline |
+| 2-4 | `NZ915-B62-SF9-P17/P14/P10` | 62.5 kHz | SF9 | 17/14/10 dBm | Baseline lower-power checks |
+| 5,10-12 | `NZ915-B62-SF7-P20/P17/P14/P10` | 62.5 kHz | SF7 | 20/17/14/10 dBm | Fastest/least robust family |
+| 6,13-15 | `NZ915-B62-SF8-P20/P17/P14/P10` | 62.5 kHz | SF8 | 20/17/14/10 dBm | Faster than baseline |
+| 7,16-18 | `NZ915-B62-SF10-P20/P17/P14/P10` | 62.5 kHz | SF10 | 20/17/14/10 dBm | More robust than baseline |
+| 8,19-21 | `NZ915-B62-SF11-P20/P17/P14/P10` | 62.5 kHz | SF11 | 20/17/14/10 dBm | High-margin family |
+| 9,22-24 | `NZ915-B62-SF12-P20/P17/P14/P10` | 62.5 kHz | SF12 | 20/17/14/10 dBm | Highest-margin/slowest family |
+| 25-30 | `NZ915-B125-*` | 125 kHz | SF7/SF9/SF12 | selected powers | Comparison profiles |
+
+500 kHz profiles have been removed from the active profile table. A small 125 kHz comparison set remains available for controlled checks.
+
+The firmware estimates LoRa airtime per profile and spaces test packets accordingly. Faster profiles still use about a one-second interval; slow narrow-band profiles stretch the interval so transmissions do not overlap the packet airtime.
+
+The range-test sweep checks 62.5 kHz profiles from the lowest-margin settings toward higher-margin settings. It stops at the first passing profile and reports that as the lowest stable profile for the current location.
 
 ## HPD16E/LR1121 RSSI Lesson
 
@@ -203,7 +208,7 @@ py -3.12 scripts\bench_sweep.py --entrance COM6 --mobile COM7 --profiles 2-4 --w
 Run a full 30-second sweep of all profiles:
 
 ```powershell
-py -3.12 scripts\bench_sweep.py --entrance COM6 --mobile COM7 --profiles 1-12 --window 30
+py -3.12 scripts\bench_sweep.py --entrance COM6 --mobile COM7 --profiles 1-30 --window 30
 ```
 
 Run repeated 30-second tests for marginal or failing profiles:
@@ -256,6 +261,9 @@ Commands are typed into the board serial monitor or sent by `scripts/bench_sweep
 | `test 10` | Start a 10-second test |
 | `test 30` | Start a 30-second test |
 | `test 60` | Start a 60-second test |
+| `range 10` | Start a 10-second-per-profile range test |
+| `range 30` | Start a 30-second-per-profile range test |
+| `range 60` | Start a 60-second-per-profile range test |
 | `stop` | Stop/recover an active test |
 | `radio on` | Enable radio activity |
 | `radio off` | Disable radio activity |
@@ -280,7 +288,19 @@ When enabled, the board creates an SSID using its role and node ID, for example:
 
 The password is `cavelink`. Connect a phone or laptop to the board's SSID and open `http://192.168.4.1/`.
 
-The dashboard is read-only for now. It shows role, node ID, a browser-side RSSI strip chart, link state, test state, progress, profile, PDR, RSSI, SNR, missed packets, RTT, battery voltage, connected web clients, and the recent in-memory test result history. Result history is RAM-only and is cleared on reboot. The RSSI chart keeps the last 60 browser samples and resets if the page is refreshed.
+The dashboard shows role, node ID, a browser-side RSSI strip chart, link state, test state, progress, profile, PDR, RSSI, SNR, missed packets, RTT, battery voltage, connected web clients, and the recent in-memory test result history. Result history is RAM-only and is cleared on reboot. The RSSI chart keeps the last 60 browser samples and resets if the page is refreshed.
+
+The dashboard also has lightweight controls:
+
+- Select and apply the default walking profile.
+- Run a range test using the current 10/30/60 second window.
+- Stop/recover an active test.
+
+The control endpoints are:
+
+- `/api/profile?id=<profile_id>`
+- `/api/range-test?window=10|30|60`
+- `/api/stop`
 
 The same live data is also available as JSON from:
 
@@ -291,7 +311,7 @@ Recent results are available from:
 
 - `/api/results`
 
-Keep using LoRa as the test/control truth path. The web dashboard is only a nearby visibility layer until AP-on LoRa stability has been tested.
+Keep using LoRa as the test/control truth path. The web dashboard is a nearby visibility and control layer; range/pass/fail still comes from the two-node LoRa packet exchange.
 
 ## Bench Logs
 
@@ -310,6 +330,10 @@ For one-port field sweeps, `overall=PASS` means the connected board passed and a
 Close-range profile runs are useful for protocol regression only. With the boards on the same table, profiles `5-12` should not be interpreted as range or RF-margin evidence; use them to check profile switching, peer-result exchange, and recovery.
 
 ## Latest Field/Protocol Snapshot
+
+Range-test firmware check: 2026-05-27.
+
+Condition: both boards close together on the bench, mobile connected over USB serial. Serial command `range 10` swept the 62.5 kHz range order. Profiles 12 and 11 failed at the 10-second quick-test threshold, then profile 10 (`NZ915-B62-SF7-P17`) passed on both boards at 88.8% PDR. The range sequencer waited for recovery between profiles and stopped with profile 10 as the first passing, lowest stable profile for that run. Both boards recovered to profile 1 afterward.
 
 One-port mobile-connected field test: `logs/field_sweep_20260524_050938.csv`.
 
